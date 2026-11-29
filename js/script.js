@@ -8,7 +8,35 @@ document.addEventListener('DOMContentLoaded', () => {
   initGalleryFilters();
   initGalleryLightbox();
   initScrollButtons();
+  initAdminLink();
 });
+
+/* =========================================
+   Admin Portal link (footer)
+   On XAMPP, php/admin/ is the real login page.
+   On the online preview (Vercel / GitHub Pages) there is no PHP: the browser
+   would DOWNLOAD the .php file. So first we check what the server sends back:
+   a real web page (text/html) -> open the portal; anything else -> open
+   html/admin-offline.html, which explains that the admin runs on XAMPP.
+========================================= */
+function initAdminLink() {
+  document.querySelectorAll('a[href$="php/admin/"]').forEach(link => {
+    link.addEventListener('click', async e => {
+      e.preventDefault();
+      try {
+        const response = await fetch(link.href + 'login.php', { method: 'HEAD' });
+        const type = response.headers.get('Content-Type') || '';
+        if (response.ok && type.includes('text/html')) {
+          location.href = link.href;               // PHP is running: real Admin Portal
+          return;
+        }
+      } catch (error) {
+        // no answer: treat it like "no PHP here"
+      }
+      location.href = 'admin-offline.html';        // online preview: explain instead of downloading
+    });
+  });
+}
 
 /* =========================================
    Scroll Up / Down Buttons

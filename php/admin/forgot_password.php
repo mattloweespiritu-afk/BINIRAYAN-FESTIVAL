@@ -87,9 +87,9 @@ $labelClass = 'block text-xs font-bold uppercase tracking-[0.14em] mb-2 text-bro
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="../../js/tailwind-config.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="../../css/style.css?v=26" />
-    <link rel="stylesheet" href="../../css/festive.css?v=26" />
-    <link rel="stylesheet" href="../../css/admin.css?v=26" />
+    <link rel="stylesheet" href="../../css/style.css?v=27" />
+    <link rel="stylesheet" href="../../css/festive.css?v=27" />
+    <link rel="stylesheet" href="../../css/admin.css?v=27" />
 </head>
 <body class="admin-body bg-sand text-charcoal font-sans min-h-screen flex flex-col items-center justify-center px-5 py-12">
 
@@ -166,6 +166,6 @@ $labelClass = 'block text-xs font-bold uppercase tracking-[0.14em] mb-2 text-bro
     </main>
 
     <!-- Eye button to show/hide passwords -->
-    <script src="../../js/password-toggle.js?v=26"></script>
+    <script src="../../js/password-toggle.js?v=27"></script>
 </body>
 </html>
