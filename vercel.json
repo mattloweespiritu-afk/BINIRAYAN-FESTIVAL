@@ -1,6 +1,7 @@
 {
   "redirects": [
     { "source": "/php/admin", "destination": "/html/admin-offline.html", "permanent": false },
-    { "source": "/php/admin/:path*", "destination": "/html/admin-offline.html", "permanent": false }
+    { "source": "/php/admin/", "destination": "/html/admin-offline.html", "permanent": false },
+    { "source": "/php/admin/(.*)", "destination": "/html/admin-offline.html", "permanent": false }
   ]
 }
