@@ -16,9 +16,12 @@ document.addEventListener('DOMContentLoaded', () => {
    On XAMPP, php/admin/ is the real login page.
    On the online preview (Vercel / GitHub Pages) there is no PHP: the browser
    would DOWNLOAD the .php file. So first we check what the server sends back:
-   a real web page (text/html) -> open the portal; anything else -> open
-   html/admin-offline.html, which explains that the admin runs on XAMPP.
+   a real web page (text/html) -> open this site's portal; anything else ->
+   open the Admin Portal of the FULL website (PHP + MySQL host, FULL_SITE).
 ========================================= */
+// The full website (PHP + MySQL) on InfinityFree: admin, contact form, live messages
+const FULL_SITE = 'https://binirayan-festival.infinityfree.me';
+
 function initAdminLink() {
   document.querySelectorAll('a[href$="php/admin/"]').forEach(link => {
     link.addEventListener('click', async e => {
@@ -33,7 +36,7 @@ function initAdminLink() {
       } catch (error) {
         // no answer: treat it like "no PHP here"
       }
-      location.href = 'admin-offline.html';        // online preview: explain instead of downloading
+      location.href = FULL_SITE + '/php/admin/';    // online preview: use the full website's admin
     });
   });
 }

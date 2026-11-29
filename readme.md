@@ -22,6 +22,10 @@ The back end uses **PHP 8** (8.2) with **PDO** for safe database access, and **M
 
 **Vercel:** https://binirayan-festival.vercel.app/
 
+**Full website online (PHP + MySQL, admin works):** https://binirayan-festival.infinityfree.me/
+
+**Admin Portal online:** https://binirayan-festival.infinityfree.me/php/admin/
+
 > Note: GitHub Pages and Vercel only host static files. The pages that load data from the database (news, events, gallery, contact form, admin) need a PHP + MySQL host such as XAMPP.
 
 ## Folder Structure

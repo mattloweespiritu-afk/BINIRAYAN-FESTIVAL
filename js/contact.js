@@ -25,7 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
   loadData('../php/contact.php')
     .then(data => { tokenField.value = data.token; })
     .catch(() => {
-      showStatus(false, 'The contact form is not available on this online preview. It works on the full version of the website (XAMPP with PHP and MySQL).');
+      showStatus(false, 'This preview cannot send messages. Please use the contact form on the full website: ' + FULL_SITE + '/html/contact.html');
       submitBtn.disabled = true;
     });
 

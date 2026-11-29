@@ -1,7 +1,7 @@
 {
   "redirects": [
-    { "source": "/php/admin", "destination": "/html/admin-offline.html", "permanent": false },
-    { "source": "/php/admin/", "destination": "/html/admin-offline.html", "permanent": false },
-    { "source": "/php/admin/(.*)", "destination": "/html/admin-offline.html", "permanent": false }
+    { "source": "/php/admin", "destination": "https://binirayan-festival.infinityfree.me/php/admin/", "permanent": false },
+    { "source": "/php/admin/", "destination": "https://binirayan-festival.infinityfree.me/php/admin/", "permanent": false },
+    { "source": "/php/admin/(.*)", "destination": "https://binirayan-festival.infinityfree.me/php/admin/", "permanent": false }
   ]
 }
