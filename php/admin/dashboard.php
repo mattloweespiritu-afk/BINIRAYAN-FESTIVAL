@@ -120,11 +120,12 @@ require __DIR__ . '/includes/layout_top.php';
     <a href="videos.php#form" class="bg-white border border-gold/30 text-brown hover:border-gold px-5 py-2.5 rounded-full text-sm font-semibold transition">Upload video</a>
 </section>
 
-<!-- items-start: each card is only as tall as its own content -->
+<!-- items-start: each card is only as tall as its own content.
+     min-w-0 on the cards: long titles are cut with "..." instead of making the card wider than a phone screen -->
 <div class="grid lg:grid-cols-2 gap-6 mt-10 items-start">
 
     <!-- UPCOMING EVENTS -->
-    <section class="bg-white rounded-2xl shadow-lg border border-gold/15 p-6 md:p-7">
+    <section class="min-w-0 bg-white rounded-2xl shadow-lg border border-gold/15 p-6 md:p-7">
         <div class="flex items-baseline justify-between gap-4 mb-5">
             <h2 class="font-serif text-2xl text-brown">Coming up</h2>
             <a href="events.php" class="text-sm text-seaBlue hover:text-orange font-semibold">All events</a>
@@ -151,7 +152,7 @@ require __DIR__ . '/includes/layout_top.php';
     </section>
 
     <!-- LATEST MESSAGES -->
-    <section class="bg-white rounded-2xl shadow-lg border border-gold/15 p-6 md:p-7">
+    <section class="min-w-0 bg-white rounded-2xl shadow-lg border border-gold/15 p-6 md:p-7">
         <div class="flex items-baseline justify-between gap-4 mb-5">
             <h2 class="font-serif text-2xl text-brown">Latest messages</h2>
             <a href="messages.php" class="text-sm text-seaBlue hover:text-orange font-semibold">All messages</a>
