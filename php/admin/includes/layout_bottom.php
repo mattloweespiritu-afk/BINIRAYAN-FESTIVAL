@@ -56,6 +56,15 @@
             window.open(url, '_blank', 'noopener');     // new tab (allowed: it comes from a click)
         });
 
+        // 2c. The website sends the reply email itself: show "Sending..." (it can take a few seconds)
+        document.addEventListener('submit', e => {
+            const form = e.target.closest('form[data-reply-direct]');
+            if (!form || e.defaultPrevented) return;
+            const button = form.querySelector('button[type="submit"]');
+            button.disabled = true;
+            button.textContent = 'Sending…';
+        });
+
         // 3. LIVE MESSAGES (see messages_live.php)
         (function () {
             const CHECK_EVERY = 5000;                                   // 5 seconds

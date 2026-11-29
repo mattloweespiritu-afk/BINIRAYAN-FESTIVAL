@@ -285,6 +285,66 @@ function reply_email_links(array $msg, string $replyText): array
     ];
 }
 
+// ==================================================================
+//  SENDING EMAIL (admin replies) with PHPMailer + Gmail
+//  Settings live in includes/config.local.php (private, not on GitHub):
+//      MAIL_USER         the Gmail address that sends the replies
+//      MAIL_APP_PASSWORD a Gmail "App Password" (16 letters, NOT the Gmail password)
+//  Without those settings the admin falls back to opening Gmail in the browser.
+// ==================================================================
+const MAIL_FROM_NAME = 'Binirayan Festival';   // the sender name visitors see
+
+/** True when the website can send email by itself. */
+function mail_is_configured(): bool
+{
+    return defined('MAIL_USER') && defined('MAIL_APP_PASSWORD') && MAIL_USER !== '' && MAIL_APP_PASSWORD !== '';
+}
+
+/**
+ * Emails the admin's reply to the visitor, as "Binirayan Festival".
+ * Tries Gmail on port 587 (STARTTLS) first, then 465 (SSL).
+ * Returns '' when it was sent, or a short error message.
+ */
+function send_reply_email(array $msg, string $replyText): string
+{
+    require_once __DIR__ . '/vendor/PHPMailer/Exception.php';
+    require_once __DIR__ . '/vendor/PHPMailer/PHPMailer.php';
+    require_once __DIR__ . '/vendor/PHPMailer/SMTP.php';
+
+    $body = $replyText . "\n\n----\nOn " . format_date($msg['created_at'], 'M j, Y g:i A')
+          . ', ' . $msg['name'] . " wrote:\n" . $msg['message']
+          . "\n\n--\n" . MAIL_FROM_NAME . "\nAntique, Philippines";
+
+    $lastError = 'not tried';
+    foreach ([[587, PHPMailer\PHPMailer\PHPMailer::ENCRYPTION_STARTTLS], [465, PHPMailer\PHPMailer\PHPMailer::ENCRYPTION_SMTPS]] as [$port, $security]) {
+        $mail = new PHPMailer\PHPMailer\PHPMailer(true);   // true = throw errors we can catch
+        try {
+            $mail->isSMTP();
+            $mail->Host       = 'smtp.gmail.com';
+            $mail->SMTPAuth   = true;
+            $mail->Username   = MAIL_USER;
+            $mail->Password   = MAIL_APP_PASSWORD;
+            $mail->SMTPSecure = $security;
+            $mail->Port       = $port;
+            $mail->Timeout    = 15;
+            $mail->CharSet    = 'UTF-8';
+
+            $mail->setFrom(MAIL_USER, MAIL_FROM_NAME);           // shown as "Binirayan Festival"
+            $mail->addReplyTo(MAIL_USER, MAIL_FROM_NAME);
+            $mail->addAddress($msg['email'], $msg['name']);       // the visitor
+            $mail->Subject = 'Re: ' . $msg['subject'] . ' (' . MAIL_FROM_NAME . ')';
+            $mail->Body    = $body;                               // plain text, so no HTML injection
+
+            $mail->send();
+            return '';
+        } catch (PHPMailer\PHPMailer\Exception $e) {
+            $lastError = $mail->ErrorInfo;
+            error_log("Reply email failed on port $port: " . $lastError);   // details only in the log
+        }
+    }
+    return $lastError;
+}
+
 /** Sends the browser to another page and stops the script. */
 function redirect(string $url): void
 {

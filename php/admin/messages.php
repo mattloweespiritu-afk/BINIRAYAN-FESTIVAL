@@ -47,14 +47,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } elseif (text_length($reply) > 2000) {
             set_flash('error', 'Your reply must be 2000 characters or less.');
         } else {
-            $saved = db_query(
-                $pdo,
-                'UPDATE messages SET reply = ?, replied_at = ?, replied_by = ?, is_read = 1 WHERE id = ?',
-                [$reply, date('Y-m-d H:i:s'), $_SESSION['admin_username'], $id]
-            )->rowCount();
-            $saved
-                ? set_flash('success', 'Reply saved. Press Send in Gmail to deliver it to the visitor.')
-                : set_flash('error', 'That message no longer exists.');
+            $msgRow = db_query($pdo, 'SELECT * FROM messages WHERE id = ?', [$id])->fetch();
+            if (!$msgRow) {
+                set_flash('error', 'That message no longer exists.');
+            } else {
+                db_query(
+                    $pdo,
+                    'UPDATE messages SET reply = ?, replied_at = ?, replied_by = ?, is_read = 1 WHERE id = ?',
+                    [$reply, date('Y-m-d H:i:s'), $_SESSION['admin_username'], $id]
+                );
+
+                if (mail_is_configured()) {
+                    // The website sends the email itself, as "Binirayan Festival"
+                    $error = send_reply_email($msgRow, $reply);
+                    $error === ''
+                        ? set_flash('success', 'Reply sent to ' . $msgRow['email'] . ' as "' . MAIL_FROM_NAME . '".')
+                        : set_flash('error', 'Your reply was saved, but the email could not be sent right now. Use "Open in Gmail again" under your reply to send it.');
+                } else {
+                    // No email settings (e.g. XAMPP without them): Gmail opened in a new tab
+                    set_flash('success', 'Reply saved. Press Send in Gmail to deliver it to the visitor.');
+                }
+            }
         }
         // Come back with this message opened
         $returnTo .= (strpos($returnTo, '?') === false ? '?' : '&') . 'open=' . $id . '#message-' . $id;

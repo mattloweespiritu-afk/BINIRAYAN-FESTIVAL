@@ -63,7 +63,7 @@ $links     = $isReplied ? reply_email_links($msg, $msg['reply']) : null;
         <?php endif; ?>
 
         <!-- REPLY BOX: saves the reply here, and opens Gmail with it ready to send -->
-        <form method="post" action="messages.php" class="mt-5" data-reply
+        <form method="post" action="messages.php" class="mt-5" <?= mail_is_configured() ? 'data-reply-direct' : 'data-reply' ?>
               data-to="<?= e($msg['email']) ?>"
               data-subject="<?= e('Re: ' . $msg['subject'] . ' (Binirayan Festival)') ?>"
               data-quote="<?= e("\n\n----\nOn " . format_date($msg['created_at'], 'M j, Y g:i A') . ', ' . $msg['name'] . " wrote:\n" . mb_substr($msg['message'], 0, 500)) ?>">
@@ -81,7 +81,11 @@ $links     = $isReplied ? reply_email_links($msg, $msg['reply']) : null;
                 <button type="submit" class="btn-festive bg-deepRed hover:bg-brown text-white px-5 py-2.5 rounded-full text-sm font-semibold transition">
                     <?= $isReplied ? 'Save and send again' : 'Send reply' ?>
                 </button>
-                <span class="text-xs text-charcoal/75">Gmail opens in a new tab with your reply ready. Press Send there.</span>
+                <span class="text-xs text-charcoal/75">
+                    <?= mail_is_configured()
+                        ? 'The visitor gets your reply by email from &ldquo;' . e(MAIL_FROM_NAME) . '&rdquo;.'
+                        : 'Gmail opens in a new tab with your reply ready. Press Send there.' ?>
+                </span>
             </div>
         </form>
 

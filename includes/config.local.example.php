@@ -13,3 +13,9 @@ define('DB_HOST', 'sqlXXX.infinityfree.com');   // MySQL Hostname
 define('DB_NAME', 'if0_XXXXXXXX_binirayan');    // MySQL Database Name
 define('DB_USER', 'if0_XXXXXXXX');              // MySQL Username
 define('DB_PASS', 'your-hosting-password');     // MySQL Password (keep it private)
+
+// Optional: let the website email admin replies itself, as "Binirayan Festival".
+// MAIL_APP_PASSWORD is a Gmail App Password (myaccount.google.com/apppasswords),
+// NOT the Gmail password. Leave these out to reply through Gmail in the browser.
+define('MAIL_USER', 'your-address@gmail.com');
+define('MAIL_APP_PASSWORD', 'abcdabcdabcdabcd');
