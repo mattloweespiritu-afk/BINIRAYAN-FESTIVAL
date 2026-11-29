@@ -1,0 +1,3 @@
+# SECURITY: these files are only meant to be included by other PHP pages,
+# never opened directly in the browser. (PHP's require still works.)
+Require all denied

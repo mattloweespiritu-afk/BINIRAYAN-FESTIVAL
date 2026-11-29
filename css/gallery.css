@@ -1,0 +1,89 @@
+/* =========================================================
+   css/gallery.css — styles used only on the Gallery page (html/gallery.html)
+   Shared styles: css/style.css and css/festive.css
+========================================================= */
+
+/* The photos are filled by js/gallery.js. Keep some height
+   while they load so the page does not jump. */
+#gallery-feed {
+    min-height: 16rem;
+}
+
+/* Filter buttons (All, Performances, Heritage, ...) */
+.gallery-filter-btn {
+    transition: all 0.3s ease;
+}
+
+.gallery-filter-btn:hover {
+    transform: translateY(-2px);
+}
+
+/* Photo tiles in the mosaic */
+.gallery-item {
+    border-radius: 1.5rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 36px rgba(140, 47, 27, 0.18);
+}
+
+/* Tile sizes, set by layoutGallery() in js/gallery.js.
+   Phones: 1 column (all tiles the same).
+   Tablets: 2 columns. Laptops: 3 columns.                    */
+@media (min-width: 640px) {
+    .gallery-item.is-feature,
+    .gallery-item.fill-sm   { grid-column: span 2; }   /* full row on tablets */
+}
+
+@media (min-width: 1024px) {
+    .gallery-item.fill-sm   { grid-column: span 1; }   /* back to normal on laptops */
+    .gallery-item.is-feature { grid-column: span 2; grid-row: span 2; }   /* big 2x2 */
+    .gallery-item.tall-lg   { grid-row: span 2; }
+    .gallery-item.fill-lg-2 { grid-column: span 2; }
+    .gallery-item.fill-lg-3 { grid-column: span 3; }
+}
+
+/* Dark fade from the bottom: strong behind the text, clear at the top,
+   so the photo still shows but white titles are always readable. */
+.gallery-shade {
+    background: linear-gradient(to top,
+        rgba(20, 16, 12, 0.88) 0%,
+        rgba(20, 16, 12, 0.55) 30%,
+        rgba(20, 16, 12, 0.10) 60%,
+        transparent 100%);
+    transition: background 0.3s ease;
+}
+
+.gallery-item:hover .gallery-shade,
+.gallery-item:focus-visible .gallery-shade {
+    background: linear-gradient(to top,
+        rgba(20, 16, 12, 0.92) 0%,
+        rgba(20, 16, 12, 0.60) 35%,
+        rgba(20, 16, 12, 0.15) 70%,
+        transparent 100%);
+}
+
+/* Soft shadow behind the title letters for extra contrast */
+.gallery-title {
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+}
+
+/* The big feature tile gets a larger title */
+.gallery-item.is-feature .gallery-title {
+    font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+}
+
+/* Keyboard users see which photo is selected */
+.gallery-item:focus-visible {
+    outline: 3px solid #D4A017;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gallery-filter-btn:hover,
+    .gallery-item:hover {
+        transform: none;
+    }
+}

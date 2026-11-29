@@ -1,0 +1,33 @@
+/* =========================================================
+   css/history.css — styles used only on the History page (html/history.html)
+   Shared styles: css/style.css and css/festive.css
+========================================================= */
+
+/* Balangay boat motif (inline SVG beside "The Arrival of the Datus").
+   It bobs gently twice on page load, like a boat on the water. */
+.boat-motif {
+    display: block;
+    width: 140px;
+    height: 80px;
+    pointer-events: none;
+    animation: boat-bob 3s ease-in-out 2;
+}
+
+@keyframes boat-bob {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50%      { transform: translateY(-4px) rotate(-2deg); }
+}
+
+/* Hidden on small screens to keep the page light */
+@media (max-width: 639px) {
+    .boat-motif {
+        display: none;
+    }
+}
+
+/* No bobbing for visitors who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .boat-motif {
+        animation: none !important;
+    }
+}

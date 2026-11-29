@@ -3,13 +3,61 @@ document.addEventListener('DOMContentLoaded', () => {
   initMobileMenu();
   initNavbarScroll();
   initHeroAudio();
-  initCountdown();
   initSmoothScroll();
   initActiveNav();
   initGalleryFilters();
   initGalleryLightbox();
-  initContactForm();
+  initScrollButtons();
 });
+
+/* =========================================
+   Scroll Up / Down Buttons
+   Two round arrow buttons in the bottom-right corner:
+   - "up" appears after you scroll down a little and jumps to the top
+   - "down" shows while there is still page below and jumps to the bottom
+   The buttons are created here, so no page needs extra HTML.
+   Styles: .scroll-buttons / .scroll-btn in css/style.css
+========================================= */
+function initScrollButtons() {
+  const wrap = document.createElement('div');
+  wrap.className = 'scroll-buttons';
+  wrap.innerHTML = `
+    <button type="button" class="scroll-btn" id="scroll-up" aria-label="Scroll to top" title="Back to top">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
+    </button>
+    <button type="button" class="scroll-btn" id="scroll-down" aria-label="Scroll to bottom" title="Go to bottom">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </button>`;
+  document.body.appendChild(wrap);
+
+  const upBtn = document.getElementById('scroll-up');
+  const downBtn = document.getElementById('scroll-down');
+
+  // Jump instantly for visitors who prefer reduced motion, glide for everyone else
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const behavior = reduceMotion ? 'auto' : 'smooth';
+
+  upBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior });
+  });
+
+  downBtn.addEventListener('click', () => {
+    window.scrollTo({ top: document.documentElement.scrollHeight, behavior });
+  });
+
+  // Show only the buttons that make sense for the current position
+  function updateButtons() {
+    const scrolled = window.scrollY;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+
+    upBtn.classList.toggle('is-visible', scrolled > 300);
+    downBtn.classList.toggle('is-visible', scrolled < maxScroll - 300);
+  }
+
+  window.addEventListener('scroll', updateButtons, { passive: true });
+  window.addEventListener('resize', updateButtons);
+  updateButtons();
+}
 
 function initMobileMenu() {
   // Navbar guide: controls the small-screen sidebar menu.
@@ -18,14 +66,28 @@ function initMobileMenu() {
   const sidebar = document.getElementById('sidebar');
   if (!menuBtn || !sidebar) return;
 
+  // "inert" = the closed menu can't be reached with the Tab key or a screen reader
+  // (it is only moved off-screen, so without this its links could still get focus)
+  sidebar.inert = true;
+  let isOpen = false;
+
   const openMenu = () => {
+    isOpen = true;
+    sidebar.inert = false;
     sidebar.classList.remove('translate-x-full');
-    document.body.classList.add('overflow-hidden');
+    document.body.classList.add('overflow-hidden');   // the page behind does not scroll
+    menuBtn.setAttribute('aria-expanded', 'true');    // tells screen readers the menu is open
+    closeBtn?.focus();                                // keyboard users start inside the menu
   };
 
   const closeMenu = () => {
+    if (!isOpen) return;
+    isOpen = false;
     sidebar.classList.add('translate-x-full');
     document.body.classList.remove('overflow-hidden');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    sidebar.inert = true;
+    menuBtn.focus();                                  // back to the button that opened it
   };
 
   menuBtn.addEventListener('click', openMenu);
@@ -33,6 +95,9 @@ function initMobileMenu() {
   sidebar.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
   sidebar.addEventListener('click', e => { if (e.target === sidebar) closeMenu(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+
+  // If the screen gets wide (e.g. phone turned sideways) the sidebar is hidden by CSS: close it
+  window.matchMedia('(min-width: 1024px)').addEventListener('change', e => { if (e.matches) closeMenu(); });
 }
 
 function initNavbarScroll() {
@@ -159,9 +224,13 @@ function initHeroAudio() {
   startHeroMediaFromBeginning();
 }
 
-function initCountdown() {
-  // Body guide: updates the home-page festival countdown cards.
-  if (!document.getElementById('countdown')) return;
+function startCountdown(festival) {
+  // Body guide: runs the home-page Festival Countdown cards.
+  // "festival" comes from php/index.php (the first upcoming event in the
+  // events table), so it always matches the Events page and the admin dashboard:
+  //   { state: 'upcoming' | 'ongoing' | 'over', start: '2026-12-20T08:00:00+08:00', year: '2026' }
+  const box = document.getElementById('countdown');
+  if (!box) return;
 
   const days = document.getElementById('days');
   const hours = document.getElementById('hours');
@@ -169,26 +238,35 @@ function initCountdown() {
   const seconds = document.getElementById('seconds');
   const message = document.getElementById('countdown-message');
 
-  const getTargetTime = () => {
-    const now = new Date();
-    let year = now.getFullYear();
-    let target = new Date(`${year}-12-01T00:00:00+08:00`);
-    if (now > target) target = new Date(`${year + 1}-12-01T00:00:00+08:00`);
-    return target.getTime();
+  // Every event has passed: hide the numbers, show a thank-you line
+  if (festival.state === 'over') {
+    box.classList.add('hidden');
+    message.textContent = 'This year\'s festival has ended. Thank you for celebrating with us!';
+    return;
+  }
+
+  const showAllZero = () => {
+    days.textContent = hours.textContent = minutes.textContent = seconds.textContent = '00';
+    message.textContent = 'The festival is happening now!';
   };
 
+  if (festival.state === 'ongoing') {
+    showAllZero();
+    return;
+  }
+
+  const target = new Date(festival.start).getTime();
+  message.textContent = `Countdown to Binirayan Festival ${festival.year}`;
+
   const updateCountdown = () => {
-    const gap = getTargetTime() - Date.now();
+    const gap = target - Date.now();
     const day = 1000 * 60 * 60 * 24;
     const hour = 1000 * 60 * 60;
     const minute = 1000 * 60;
 
     if (gap <= 0) {
-      days.textContent = '00';
-      hours.textContent = '00';
-      minutes.textContent = '00';
-      seconds.textContent = '00';
-      if (message) message.textContent = 'Binirayan Festival has started!';
+      showAllZero();
+      clearInterval(timer);
       return;
     }
 
@@ -196,15 +274,10 @@ function initCountdown() {
     hours.textContent = String(Math.floor((gap % day) / hour)).padStart(2, '0');
     minutes.textContent = String(Math.floor((gap % hour) / minute)).padStart(2, '0');
     seconds.textContent = String(Math.floor((gap % minute) / 1000)).padStart(2, '0');
-
-    if (message) {
-      const year = new Date(getTargetTime()).getFullYear();
-      message.textContent = `Countdown to Binirayan Festival ${year}`;
-    }
   };
 
+  const timer = setInterval(updateCountdown, 1000);
   updateCountdown();
-  setInterval(updateCountdown, 1000);
 }
 
 function initSmoothScroll() {
@@ -221,7 +294,7 @@ function initSmoothScroll() {
 
 function initActiveNav() {
   // Navbar guide: highlights the current page link based on the file name.
-  const currentPage = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  const currentPage = (window.location.pathname.split('/').pop() || 'index.php').toLowerCase();
   document.querySelectorAll('nav a[href]').forEach(link => {
     const href = link.getAttribute('href');
     if (!href || href.startsWith('#')) return;
@@ -320,31 +393,54 @@ function initGalleryLightbox() {
   });
 }
 
-function initContactForm() {
-  // Contact guide: validates the demo inquiry form before showing success.
-  if (!window.location.pathname.toLowerCase().includes('contact')) return;
-  const form = document.querySelector('form');
-  if (!form) return;
+/* =========================================
+   Shared helpers for pages that load data from php/
+   (used by js/index.js, js/events.js, js/gallery.js, js/news.js, js/contact.js)
+========================================= */
 
-  form.addEventListener('submit', e => {
-    e.preventDefault();
+// SECURITY: turns special characters into safe text before it goes into the page.
+// This is the JavaScript version of PHP's htmlspecialchars().
+function escapeHtml(value) {
+  const safe = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+  return String(value ?? '').replace(/[&<>"']/g, ch => safe[ch]);
+}
 
-    const name = form.querySelector('input[type="text"]');
-    const email = form.querySelector('input[type="email"]');
-    const message = form.querySelector('textarea');
-    const emailValid = /^\S+@\S+\.\S+$/.test(email.value.trim());
+// Escaped text with line breaks kept (like PHP's nl2br(e($text)))
+function textWithBreaks(value) {
+  return escapeHtml(value).replace(/\n/g, '<br>');
+}
 
-    if (!name.value.trim() || !email.value.trim() || !message.value.trim()) {
-      alert('Please fill out your name, email, and message.');
-      return;
-    }
+// Pages that have a saved copy ("snapshot") in data/, made by tools/export_snapshot.php
+const SNAPSHOT_PAGES = ['index', 'events', 'gallery', 'news'];
 
-    if (!emailValid) {
-      alert('Please enter a valid email address.');
-      return;
-    }
+// Asks a PHP file for data and returns the JSON reply.
+// On XAMPP, PHP answers with JSON from MySQL.
+// On Vercel / GitHub Pages there is no PHP: the server answers 404 or sends the
+// .php file as plain text. Then we read the snapshot in data/ instead
+// (e.g. ../php/news.php -> ../data/news.json).
+async function loadData(url) {
+  const response = await fetch(url, { headers: { Accept: 'application/json' } });
+  const isJson = (response.headers.get('Content-Type') || '').includes('application/json');
 
-    alert('Message submitted successfully for this project.');
-    form.reset();
-  });
+  if (isJson) {
+    if (!response.ok) throw new Error(`Could not load ${url}`);   // real PHP error (e.g. MySQL stopped)
+    return response.json();
+  }
+
+  // No PHP here: use the snapshot, if this page has one
+  const page = (url.match(/php\/(\w+)\.php$/) || [])[1];
+  if (!SNAPSHOT_PAGES.includes(page)) throw new Error(`No PHP and no snapshot for ${url}`);
+
+  const snapshot = await fetch(url.replace(/php\/(\w+)\.php$/, 'data/$1.json'));
+  if (!snapshot.ok) throw new Error(`Could not load the snapshot for ${url}`);
+  return snapshot.json();
+}
+
+// Message shown when the data can't be loaded (for example MySQL is not running)
+function showLoadError(container, what) {
+  container.innerHTML = `
+    <div class="max-w-2xl mx-auto my-12 bg-white rounded-[1.5rem] shadow-lg border border-gold/15 p-8 text-center text-charcoal">
+      <h3 class="font-serif text-2xl text-brown">We couldn't load ${escapeHtml(what)}</h3>
+      <p class="text-charcoal/75 leading-relaxed mt-3">Please refresh the page. If this keeps happening, check that Apache and MySQL are running in XAMPP.</p>
+    </div>`;
 }

@@ -1,0 +1,76 @@
+{
+    "featured": {
+        "title": "Opening Ceremony and Fluvial Tribute",
+        "description": "A ceremonial opening that honors Antique's remembered heritage through symbolic activity, public gathering, and opening festival rites.",
+        "venue": "Malandog Beach, Hamtic",
+        "date": "Dec 20, 2026",
+        "month_day": "Dec 20",
+        "weekday": "Sunday",
+        "long_date": "Sunday, December 20",
+        "time": "8:00 AM",
+        "day": 1,
+        "is_past": false
+    },
+    "events": [
+        {
+            "title": "Opening Ceremony and Fluvial Tribute",
+            "description": "A ceremonial opening that honors Antique's remembered heritage through symbolic activity, public gathering, and opening festival rites.",
+            "venue": "Malandog Beach, Hamtic",
+            "date": "Dec 20, 2026",
+            "month_day": "Dec 20",
+            "weekday": "Sunday",
+            "long_date": "Sunday, December 20",
+            "time": "8:00 AM",
+            "day": 1,
+            "is_past": false
+        },
+        {
+            "title": "Malay-Ati Competition",
+            "description": "One of the most anticipated festival events, featuring dramatic performance, movement, costume, and community representation.",
+            "venue": "Evelio B. Javier Freedom Park",
+            "date": "Dec 21, 2026",
+            "month_day": "Dec 21",
+            "weekday": "Monday",
+            "long_date": "Monday, December 21",
+            "time": "5:00 PM",
+            "day": 2,
+            "is_past": false
+        },
+        {
+            "title": "Lin-ay kang Antique Pageant",
+            "description": "A signature pageant event that celebrates grace, representation, and festival pride through a major evening program.",
+            "venue": "Binirayan Gym",
+            "date": "Dec 22, 2026",
+            "month_day": "Dec 22",
+            "weekday": "Tuesday",
+            "long_date": "Tuesday, December 22",
+            "time": "7:00 PM",
+            "day": 3,
+            "is_past": false
+        },
+        {
+            "title": "Street Performances and Cultural Presentations",
+            "description": "Public performances and local presentations fill the festival with rhythm, movement, visibility, and community energy.",
+            "venue": "Major streets and public grounds",
+            "date": "Dec 23, 2026",
+            "month_day": "Dec 23",
+            "weekday": "Wednesday",
+            "long_date": "Wednesday, December 23",
+            "time": "2:00 PM",
+            "day": 4,
+            "is_past": false
+        },
+        {
+            "title": "Closing Program and Community Celebration",
+            "description": "A concluding festival program of gratitude, reflection, and shared celebration that closes the week with community pride.",
+            "venue": "Provincial Capitol Grounds",
+            "date": "Dec 24, 2026",
+            "month_day": "Dec 24",
+            "weekday": "Thursday",
+            "long_date": "Thursday, December 24",
+            "time": "6:00 PM",
+            "day": 5,
+            "is_past": false
+        }
+    ]
+}

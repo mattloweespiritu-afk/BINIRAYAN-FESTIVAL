@@ -3,32 +3,37 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="About the Binirayan Festival: Antique's cultural celebration of heritage, unity and the arrival of the ten Bornean Datus." />
+    <meta name="theme-color" content="#1F2937" />
     <title>About | Binirayan Festival</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="../js/tailwind-config.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/style.css?v=26">
+    <link rel="stylesheet" href="../css/festive.css?v=26">
     <link rel="icon" type="image/webp" href="../images/logo/ChatGPT Image Apr 2, 2026, 10_10_58 PM.webp">
+    <link rel="stylesheet" href="../css/about.css?v=26" />
 </head>
 
 <body class="bg-sand text-charcoal font-sans overflow-x-hidden">
 
     <!-- ========== NAVBAR (Top Navigation Bar) ========== -->
     <!-- NAVBAR -->
-    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4 px-6 md:px-12 flex justify-between items-center bg-charcoal">
-        <div class="flex items-center space-x-3">
-            <div class="w-12 h-12 bg-gold rounded-full overflow-hidden flex items-center justify-center border-2 border-white shadow-lg">
+    <nav id="navbar" class="woven-edge-bottom fixed w-full z-50 transition-all duration-300 py-4 px-6 md:px-12 flex justify-between items-center bg-charcoal">
+        <!-- Logo: clicking it goes back to the home page -->
+        <a href="index.html" class="nav-logo-link flex items-center space-x-3" aria-label="Binirayan Festival, go to home page">
+            <div class="nav-logo-mark w-12 h-12 bg-gold rounded-full overflow-hidden flex items-center justify-center border-2 border-white shadow-lg transition">
                 <img src="../images/logo/ChatGPT Image Apr 2, 2026, 10_10_58 PM.webp" alt="Binirayan Logo" class="w-full h-full object-cover rounded-full">
             </div>
             <div>
                 <div class="text-white font-serif font-bold leading-none tracking-wider text-xl">BINIRAYAN</div>
                 <p class="text-gold text-[10px] uppercase tracking-[0.2em]">Antique, Philippines</p>
             </div>
-        </div>
+        </a>
 
         <ul class="hidden lg:flex space-x-8 font-semibold text-sm uppercase tracking-widest text-white">
-            <li><a href="../index.html" class="nav-link hover:text-gold transition">Home</a></li>
+            <li><a href="index.html" class="nav-link hover:text-gold transition">Home</a></li>
             <li><a href="about.html" class="nav-link active text-gold" aria-current="page">About</a></li>
             <li><a href="history.html" class="nav-link hover:text-gold transition">History</a></li>
             <li><a href="events.html" class="nav-link hover:text-gold transition">Events</a></li>
@@ -37,7 +42,7 @@
             <li><a href="contact.html" class="nav-link hover:text-gold transition">Contact</a></li>
         </ul>
 
-        <button id="menu-btn" class="lg:hidden text-white focus:outline-none" aria-label="Open menu">
+        <button id="menu-btn" class="lg:hidden text-white focus:outline-none" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">
             <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
             </svg>
@@ -50,7 +55,7 @@
             <button id="close-btn" class="text-white text-4xl" aria-label="Close menu">&times;</button>
         </div>
         <ul class="flex flex-col items-center space-y-8 pt-10 text-white font-serif text-2xl">
-            <li><a href="../index.html" class="hover:text-gold">Home</a></li>
+            <li><a href="index.html" class="hover:text-gold">Home</a></li>
             <li><a href="about.html" class="text-gold" aria-current="page">About</a></li>
             <li><a href="history.html" class="hover:text-gold">History</a></li>
             <li><a href="events.html" class="hover:text-gold">Events</a></li>
@@ -63,6 +68,7 @@
     <!-- ========== BODY/CONTENT (Main Page Content) ========== -->
     <!-- HERO -->
     <header class="relative min-h-[65vh] flex items-center overflow-hidden">
+        <div class="banderitas" aria-hidden="true"></div>
         <img src="../images/photos/488227200_1076942467811309_5477980145151033462_n.webp" alt="Binirayan Festival celebration" class="absolute inset-0 w-full h-full object-cover">
         <div class="absolute inset-0 bg-gradient-to-r from-charcoal/85 via-brown/60 to-charcoal/45"></div>
 
@@ -72,7 +78,7 @@
                     About the Festival
                 </span>
 
-                <h1 class="font-serif text-4xl md:text-6xl xl:text-7xl text-white leading-[0.95] mb-5 max-w-2xl">
+                <h1 class="page-hero-title font-serif text-4xl md:text-6xl xl:text-7xl text-white leading-[0.95] mb-5 max-w-2xl">
                     The Spirit of Binirayan
                 </h1>
 
@@ -89,8 +95,8 @@
         <section class="grid lg:grid-cols-[1.1fr_0.9fr] gap-12 items-start">
             <div class="space-y-6">
                 <div>
-                    <span class="text-orange font-bold uppercase tracking-[0.24em] text-xs">Festival Identity</span>
-                    <h2 class="font-serif text-3xl md:text-5xl text-deepRed mt-3 leading-tight">
+                    <span class="text-deepRed font-bold uppercase tracking-[0.24em] text-xs">Festival Identity</span>
+                    <h2 class="festive-heading font-serif text-3xl md:text-5xl text-brown mt-3 leading-tight">
                         The Heart of Antique&ntilde;o Heritage
                     </h2>
                 </div>
@@ -137,7 +143,7 @@
                         <img src="../images/photos/600276454_1435629227929225_4529162008260032033_n.webp" alt="Binirayan festival performance" class="w-full h-[270px] md:h-[320px] object-cover">
                     </div>
                     <div class="rounded-2xl bg-deepRed text-white p-6 shadow-xl flex flex-col justify-center">
-                        <span class="text-gold uppercase tracking-[0.22em] text-[11px] font-bold mb-3">Festival Spirit</span>
+                        <span class="text-sand uppercase tracking-[0.22em] text-[11px] font-bold mb-3">Festival Spirit</span>
                         <h3 class="font-serif text-2xl mb-3">Culture in Motion</h3>
                         <p class="text-sand/80 text-sm leading-relaxed">
                             Music, movement, ritual, and community pride shape the atmosphere of Binirayan.
@@ -149,8 +155,8 @@
                 </div>
 
                 <div>
-                    <span class="text-orange font-bold uppercase tracking-[0.24em] text-xs">Festival Atmosphere</span>
-                    <h2 class="font-serif text-3xl md:text-5xl text-brown mt-3 mb-5 leading-tight">
+                    <span class="text-deepRed font-bold uppercase tracking-[0.24em] text-xs">Festival Atmosphere</span>
+                    <h2 class="festive-heading font-serif text-3xl md:text-5xl text-brown mt-3 mb-5 leading-tight">
                         Where History Becomes a Living Celebration
                     </h2>
                     <p class="text-charcoal/80 text-lg leading-relaxed mb-5">
@@ -161,7 +167,7 @@
                     </p>
 
                     <div class="flex flex-wrap gap-3">
-                        <span class="px-4 py-2 rounded-full bg-gold text-white text-sm shadow-md">Torch-Lighting</span>
+                        <span class="px-4 py-2 rounded-full bg-gold text-charcoal text-sm shadow-md">Torch-Lighting</span>
                         <span class="px-4 py-2 rounded-full bg-seaBlue text-white text-sm shadow-md">Cultural Performances</span>
                         <span class="px-4 py-2 rounded-full bg-deepRed text-white text-sm shadow-md">Community Pride</span>
                     </div>
@@ -172,54 +178,53 @@
         <!-- FESTIVAL HIGHLIGHTS -->
         <section class="mt-20 md:mt-24">
             <div class="text-center mb-12">
-                <span class="text-orange font-bold uppercase tracking-[0.22em] text-xs">Signature Experiences</span>
-                <h2 class="font-serif text-3xl md:text-5xl text-brown mt-3">Festival Highlights</h2>
-                <div class="w-20 h-1 bg-gold mx-auto mt-5"></div>
+                <span class="text-deepRed font-bold uppercase tracking-[0.22em] text-xs">Signature Experiences</span>
+                <h2 class="festive-heading font-serif text-3xl md:text-5xl text-brown mt-3">Festival Highlights</h2>
             </div>
 
             <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
-                <div class="bg-gradient-to-br from-white to-sand/40 p-7 rounded-2xl border border-gold/20 shadow-md hover:shadow-xl transition duration-300">
-                    <div class="text-3xl mb-4">&#9973;</div>
+                <div class="festive-card bg-gradient-to-br from-white to-sand/40 p-7 rounded-2xl border border-gold/20 shadow-md hover:shadow-xl transition duration-300">
+                    <div class="card-icon text-deepRed" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M12 4l6 8h-6"/><path d="M3 15h18l-2.5 4.5h-13z"/></svg></div>
                     <h3 class="font-bold text-deepRed text-xl mb-3">Historical Reenactment</h3>
                     <p class="leading-relaxed text-charcoal/80">
                         A vivid restaging of the legendary Datus' arrival on the historic shores of Malandog, Hamtic.
                     </p>
                 </div>
 
-                <div class="bg-gradient-to-br from-white to-sand/40 p-7 rounded-2xl border border-gold/20 shadow-md hover:shadow-xl transition duration-300">
-                    <div class="text-3xl mb-4">&#128293;</div>
-                    <h3 class="font-bold text-orange text-xl mb-3">Torch-Lighting</h3>
+                <div class="festive-card bg-gradient-to-br from-white to-sand/40 p-7 rounded-2xl border border-gold/20 shadow-md hover:shadow-xl transition duration-300">
+                    <div class="card-icon text-orange" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.8 2.6 4 4.2 4 7.6a4 4 0 0 1-8 0c0-1.8.9-3 2-3.8 0 1.4.8 2.2 1.8 2.2 0-2.6-.8-3.8.2-6z"/><path d="M9.5 15.5h5l-1 5.5h-3z"/></svg></div>
+                    <h3 class="font-bold text-deepRed text-xl mb-3">Torch-Lighting</h3>
                     <p class="leading-relaxed text-charcoal/80">
                         A solemn evening ceremony symbolizing endurance, resilience, hope, and the spirit of the Antique&ntilde;os.
                     </p>
                 </div>
 
-                <div class="bg-gradient-to-br from-white to-sand/40 p-7 rounded-2xl border border-gold/20 shadow-md hover:shadow-xl transition duration-300">
-                    <div class="text-3xl mb-4">&#129345;</div>
+                <div class="festive-card bg-gradient-to-br from-white to-sand/40 p-7 rounded-2xl border border-gold/20 shadow-md hover:shadow-xl transition duration-300">
+                    <div class="card-icon text-seaBlue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3l4 5M17.5 3l-4 5"/><ellipse cx="12" cy="10" rx="7.5" ry="2.8"/><path d="M4.5 10v7c0 1.6 3.4 2.8 7.5 2.8s7.5-1.2 7.5-2.8v-7"/><path d="M4.5 13.5l4 5.8M19.5 13.5l-4 5.8"/></svg></div>
                     <h3 class="font-bold text-seaBlue text-xl mb-3">Cultural Performances</h3>
                     <p class="leading-relaxed text-charcoal/80">
                         Street dancing, heritage presentations, and local artistry that animate the festival experience.
                     </p>
                 </div>
 
-                <div class="bg-gradient-to-br from-white to-sand/40 p-7 rounded-2xl border border-gold/20 shadow-md hover:shadow-xl transition duration-300">
-                    <div class="text-3xl mb-4">&#127963;&#65039;</div>
+                <div class="festive-card bg-gradient-to-br from-white to-sand/40 p-7 rounded-2xl border border-gold/20 shadow-md hover:shadow-xl transition duration-300">
+                    <div class="card-icon text-brown" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18L12 4z"/><path d="M5 10v9M9.5 10v9M14.5 10v9M19 10v9"/><path d="M3 21h18"/></svg></div>
                     <h3 class="font-bold text-brown text-xl mb-3">Municipal Participation</h3>
                     <p class="leading-relaxed text-charcoal/80">
                         Antique's municipalities unite to showcase local heritage, folklore, creativity, and civic pride.
                     </p>
                 </div>
 
-                <div class="bg-gradient-to-br from-white to-sand/40 p-7 rounded-2xl border border-gold/20 shadow-md hover:shadow-xl transition duration-300">
-                    <div class="text-3xl mb-4">&#127912;</div>
-                    <h3 class="font-bold text-gold text-xl mb-3">Exhibits & Showcases</h3>
+                <div class="festive-card bg-gradient-to-br from-white to-sand/40 p-7 rounded-2xl border border-gold/20 shadow-md hover:shadow-xl transition duration-300">
+                    <div class="card-icon text-gold" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.8 1.5-1.5 0-.9-.7-1.3-.7-2.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7.5" r="1"/><circle cx="14.5" cy="7.5" r="1"/></svg></div>
+                    <h3 class="font-bold text-brown text-xl mb-3">Exhibits & Showcases</h3>
                     <p class="leading-relaxed text-charcoal/80">
                         Trade fairs and local showcases presenting crafts, products, textiles, and community talent.
                     </p>
                 </div>
 
-                <div class="bg-gradient-to-br from-white to-sand/40 p-7 rounded-2xl border border-gold/20 shadow-md hover:shadow-xl transition duration-300">
-                    <div class="text-3xl mb-4">&#127881;</div>
+                <div class="festive-card bg-gradient-to-br from-white to-sand/40 p-7 rounded-2xl border border-gold/20 shadow-md hover:shadow-xl transition duration-300">
+                    <div class="card-icon text-charcoal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4.5-12 7.5 7.5z"/><path d="M14 3v2.5M19 8.5h2.5M16.5 6.5l2-2M13.5 9.5l3.5-3.5"/></svg></div>
                     <h3 class="font-bold text-charcoal text-xl mb-3">Community Celebration</h3>
                     <p class="leading-relaxed text-charcoal/80">
                         More than a festival, Binirayan becomes a shared gathering of memory, belonging, and provincial identity.
@@ -238,7 +243,7 @@
                     </p>
                 </div>
 
-                <div class="text-center p-8 md:p-10 bg-gold text-white rounded-2xl shadow-xl transform transition hover:-translate-y-2">
+                <div class="text-center p-8 md:p-10 bg-gold text-charcoal rounded-2xl shadow-xl transform transition hover:-translate-y-2">
                     <h3 class="font-serif text-3xl mb-3">Unity</h3>
                     <p class="text-sm md:text-base leading-relaxed">
                         Bringing communities together in a shared celebration of Antique's identity.
@@ -258,7 +263,7 @@
         <section class="mt-20 md:mt-24">
             <div class="bg-charcoal text-white rounded-3xl px-8 md:px-14 py-12 shadow-2xl text-center">
                 <span class="text-gold uppercase tracking-[0.25em] text-xs font-bold">Continue Exploring</span>
-                <h2 class="font-serif text-3xl md:text-5xl mt-4 mb-5">Discover More of Binirayan</h2>
+                <h2 class="festive-heading font-serif text-3xl md:text-5xl mt-4 mb-5">Discover More of Binirayan</h2>
                 <p class="text-sand/75 max-w-2xl mx-auto leading-relaxed mb-8">
                     Explore the deeper history, browse festival moments, and view the activities that bring the celebration to life.
                 </p>
@@ -266,7 +271,7 @@
                     <a href="history.html" class="bg-gold text-charcoal hover:bg-white px-8 py-4 rounded-full font-semibold transition-all duration-300">
                         Explore History
                     </a>
-                    <a href="events.html" class="bg-deepRed hover:bg-orange text-white px-8 py-4 rounded-full font-semibold transition-all duration-300">
+                    <a href="events.html" class="btn-festive bg-deepRed hover:bg-orange text-white px-8 py-4 rounded-full font-semibold transition-all duration-300">
                         View Events
                     </a>
                     <a href="gallery.html" class="border border-white/30 hover:border-gold hover:text-gold px-8 py-4 rounded-full font-semibold transition-all duration-300">
@@ -278,15 +283,15 @@
     </main>
 
     <!-- ========== FOOTER (Shared Site Footer) ========== -->
-<footer class="bg-charcoal text-sand pt-16 pb-8 px-6">
+<footer class="woven-edge-top relative bg-charcoal text-sand pt-16 pb-8 px-6">
         <div class="container mx-auto grid md:grid-cols-4 gap-12 mb-12 border-b border-gray-700 pb-12">
             <div class="col-span-1">
-                <div class="flex items-center space-x-3 mb-6">
-                    <div class="w-10 h-10 bg-gold rounded-full overflow-hidden flex items-center justify-center border-2 border-white shadow-lg">
+                <a href="index.html" class="nav-logo-link inline-flex items-center space-x-3 mb-6" aria-label="Binirayan Festival, go to home page">
+                    <div class="nav-logo-mark transition w-10 h-10 bg-gold rounded-full overflow-hidden flex items-center justify-center border-2 border-white shadow-lg">
                         <img src="../images/logo/ChatGPT Image Apr 2, 2026, 10_10_58 PM.webp" alt="Binirayan Logo" class="w-full h-full object-cover rounded-full">
                     </div>
                     <span class="font-serif text-xl tracking-widest text-white">BINIRAYAN</span>
-                </div>
+                </a>
                 <p class="text-sm text-gray-400 leading-relaxed italic">
                     The Binirayan Festival celebrates the historic arrival of the ten Bornean Datus in the island of Panay.
                 </p>
@@ -299,6 +304,8 @@
                     <li><a href="history.html" class="hover:text-gold transition">History of Binirayan</a></li>
                     <li><a href="events.html" class="hover:text-gold transition">Full Schedule</a></li>
                     <li><a href="gallery.html" class="hover:text-gold transition">Photo Gallery</a></li>
+                    <!-- Entrance to the admin panel (php/admin/ opens the Admin Portal login) -->
+                    <li><a href="../php/admin/" class="inline-flex items-center gap-1.5 hover:text-gold transition"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Admin Portal</a></li>
                 </ul>
             </div>
 
@@ -349,11 +356,11 @@
             </div>
         </div>
 
-        <div class="text-center text-xs text-gray-500">
+        <div class="text-center text-xs text-gray-400">
             <p>&copy; 2026 Binirayan Festival. All Rights Reserved.</p>
-            <p class="mt-2 text-gold/50 italic">Note: This is a school project for WS101.</p>
+            <p class="mt-2 text-gold italic">Note: This is a school project for WS101.</p>
         </div>
     </footer>
-    <script src="../js/script.js"></script>
+    <script src="../js/script.js?v=26"></script>
 </body>
 </html>

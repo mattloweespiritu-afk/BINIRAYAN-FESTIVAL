@@ -1,0 +1,225 @@
+/* =========================================
+   Binirayan Festival - Admin Panel Styles
+   (Most styling is Tailwind; this file only holds
+    what Tailwind classes can't express simply.)
+========================================= */
+
+/* The patadyong woven stripe (.patadyong-band) now lives in
+   css/festive.css so the public site and the admin share it. */
+
+/* ---------- Admin Portal (login.php / create_admin.php) ---------- */
+
+/* Small icon inside the username / password fields */
+.portal-field {
+    position: relative;
+}
+
+.portal-field input {
+    padding-left: 2.75rem;       /* room for the icon on the left */
+}
+
+.portal-field-icon {
+    position: absolute;
+    left: 0.95rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1.15rem;
+    height: 1.15rem;
+    color: #6B4F3A;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Light sea-wave lines along the bottom of the portal photo panel */
+.portal-waves {
+    height: 56px;
+    pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 56'%3E%3Cpath d='M0 22 Q30 10 60 22 T120 22 T180 22 T240 22' fill='none' stroke='%23F2E3C6' stroke-opacity='.55' stroke-width='2'/%3E%3Cpath d='M-30 38 Q0 26 30 38 T90 38 T150 38 T210 38 T270 38' fill='none' stroke='%23D4A017' stroke-opacity='.45' stroke-width='2'/%3E%3C/svg%3E")
+                repeat-x center / 240px 56px;
+}
+
+/* Dashboard welcome banner: soft sun burst in the corner */
+.welcome-banner {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.welcome-banner::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    right: -5rem;
+    top: 50%;
+    width: 18rem;
+    height: 18rem;
+    transform: translateY(-50%);
+    border-radius: 50%;
+    pointer-events: none;
+    background:
+        radial-gradient(circle, rgba(217, 108, 31, 0.35) 0 18%, transparent 55%),
+        repeating-conic-gradient(rgba(212, 160, 23, 0.25) 0deg 5deg, transparent 5deg 15deg);
+    -webkit-mask: radial-gradient(circle, #000 0 30%, transparent 70%);
+            mask: radial-gradient(circle, #000 0 30%, transparent 70%);
+}
+
+/* Show / hide password eye button (added by js/password-toggle.js) */
+.password-field {
+    position: relative;
+}
+
+.password-field input {
+    padding-right: 3.25rem;      /* room for the eye so text never runs under it */
+}
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 0.6rem;
+    transform: translateY(-50%);
+    width: 2.25rem;
+    height: 2.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    color: #6B4F3A;
+    background: transparent;
+    cursor: pointer;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.password-toggle:hover {
+    color: #8C2F1B;
+    background: rgba(242, 227, 198, 0.7);
+}
+
+.password-toggle svg {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+/* Hide Edge's own built-in eye so there are never two */
+input::-ms-reveal,
+input::-ms-clear {
+    display: none;
+}
+
+/* Hide the default triangle of <details> in the messages list */
+.message-item > summary {
+    list-style: none;
+    cursor: pointer;
+}
+.message-item > summary::-webkit-details-marker {
+    display: none;
+}
+.message-item[open] .message-chevron {
+    transform: rotate(180deg);
+}
+
+/* Safety net against sideways scrolling: anything wider than the screen
+   is clipped. "clip" (not "hidden") keeps the sticky sidebar working. */
+.admin-body {
+    overflow-x: clip;
+}
+
+/* Dashboard stat tiles are links: lift on keyboard focus too, not only on hover */
+.stat-tile:focus-visible {
+    transform: translateY(-6px);
+    box-shadow:
+        0 18px 36px rgba(140, 47, 27, 0.16),
+        0 0 0 1px rgba(212, 160, 23, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .stat-tile:focus-visible {
+        transform: none;
+    }
+}
+
+/* Clear keyboard focus ring on every interactive element */
+.admin-body a:focus-visible,
+.admin-body button:focus-visible,
+.admin-body summary:focus-visible,
+.admin-body input:focus-visible,
+.admin-body select:focus-visible,
+.admin-body textarea:focus-visible {
+    outline: 3px solid #D4A017;
+    outline-offset: 2px;
+}
+
+/* Add/Edit form on News, Events and Gallery: on wide screens (xl, 1280px+)
+   it stays in view while the list on the right scrolls. If the form is taller
+   than the screen, it scrolls inside itself. */
+@media (min-width: 1280px) {
+    .admin-form-sticky {
+        position: sticky;
+        top: 2rem;
+        max-height: calc(100vh - 4rem);
+        overflow-y: auto;
+    }
+}
+
+/* LIVE MESSAGES (php/admin/includes/layout_bottom.php)
+   Pop-up in the bottom-right corner when a new message arrives */
+.live-toast-box {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-width: 22rem;
+}
+
+.live-toast {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.9rem 1.1rem;
+    border-radius: 1rem;
+    background: #1F2937;
+    color: #ffffff;
+    border-left: 4px solid #D4A017;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.25);
+    font-size: 0.875rem;
+    animation: live-toast-in 0.3s ease-out;
+}
+
+.live-toast p {
+    flex: 1;
+}
+
+.live-toast a {
+    color: #D4A017;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.live-toast a:hover,
+.live-toast a:focus-visible {
+    text-decoration: underline;
+}
+
+@keyframes live-toast-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* A message that just arrived glows gold for a few seconds */
+.message-item.live-new {
+    animation: live-new-glow 3s ease-out;
+}
+
+@keyframes live-new-glow {
+    0%, 40% { box-shadow: 0 0 0 3px #D4A017, 0 10px 25px rgba(212, 160, 23, 0.35); }
+    100%    { box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .live-toast,
+    .message-item.live-new {
+        animation: none;
+    }
+}

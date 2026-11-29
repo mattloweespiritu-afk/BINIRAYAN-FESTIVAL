@@ -3,31 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="The history of the Binirayan Festival, from the Malandog landing of the ten Bornean Datus to today's celebration in Antique." />
+    <meta name="theme-color" content="#1F2937" />
     <title>History | Binirayan Festival</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="../js/tailwind-config.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/style.css?v=26">
+    <link rel="stylesheet" href="../css/festive.css?v=26">
     <link rel="icon" type="image/webp" href="../images/logo/ChatGPT Image Apr 2, 2026, 10_10_58 PM.webp">
+    <link rel="stylesheet" href="../css/history.css?v=26" />
 </head>
 <body class="bg-sand text-charcoal font-sans overflow-x-hidden">
 
     <!-- ========== NAVBAR (Top Navigation Bar) ========== -->
     <!-- NAVBAR -->
-    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4 px-6 md:px-12 flex justify-between items-center bg-charcoal">
-        <div class="flex items-center space-x-3">
-            <div class="w-12 h-12 bg-gold rounded-full overflow-hidden flex items-center justify-center border-2 border-white shadow-lg">
+    <nav id="navbar" class="woven-edge-bottom fixed w-full z-50 transition-all duration-300 py-4 px-6 md:px-12 flex justify-between items-center bg-charcoal">
+        <!-- Logo: clicking it goes back to the home page -->
+        <a href="index.html" class="nav-logo-link flex items-center space-x-3" aria-label="Binirayan Festival, go to home page">
+            <div class="nav-logo-mark w-12 h-12 bg-gold rounded-full overflow-hidden flex items-center justify-center border-2 border-white shadow-lg transition">
                 <img src="../images/logo/ChatGPT Image Apr 2, 2026, 10_10_58 PM.webp" alt="Binirayan Logo" class="w-full h-full object-cover rounded-full">
             </div>
             <div>
                 <div class="text-white font-serif font-bold leading-none tracking-wider text-xl">BINIRAYAN</div>
                 <p class="text-gold text-[10px] uppercase tracking-[0.2em]">Antique, Philippines</p>
             </div>
-        </div>
+        </a>
 
         <ul class="hidden lg:flex space-x-8 font-semibold text-sm uppercase tracking-widest text-white">
-            <li><a href="../index.html" class="nav-link hover:text-gold transition">Home</a></li>
+            <li><a href="index.html" class="nav-link hover:text-gold transition">Home</a></li>
             <li><a href="about.html" class="nav-link hover:text-gold transition">About</a></li>
             <li><a href="history.html" class="nav-link active text-gold" aria-current="page">History</a></li>
             <li><a href="events.html" class="nav-link hover:text-gold transition">Events</a></li>
@@ -36,7 +41,7 @@
             <li><a href="contact.html" class="nav-link hover:text-gold transition">Contact</a></li>
         </ul>
 
-        <button id="menu-btn" class="lg:hidden text-white focus:outline-none" aria-label="Open menu">
+        <button id="menu-btn" class="lg:hidden text-white focus:outline-none" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">
             <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
             </svg>
@@ -49,7 +54,7 @@
             <button id="close-btn" class="text-white text-4xl" aria-label="Close menu">&times;</button>
         </div>
         <ul class="flex flex-col items-center space-y-8 pt-10 text-white font-serif text-2xl">
-            <li><a href="../index.html" class="hover:text-gold">Home</a></li>
+            <li><a href="index.html" class="hover:text-gold">Home</a></li>
             <li><a href="about.html" class="hover:text-gold">About</a></li>
             <li><a href="history.html" class="text-gold" aria-current="page">History</a></li>
             <li><a href="events.html" class="hover:text-gold">Events</a></li>
@@ -62,6 +67,7 @@
     <!-- ========== BODY/CONTENT (Main Page Content) ========== -->
     <!-- HERO -->
     <header class="relative min-h-[65vh] flex items-center overflow-hidden">
+        <div class="banderitas" aria-hidden="true"></div>
         <img src="../images/photos/530936795_1086006340338670_1975303508160695955_n.webp" alt="Binirayan heritage monument" class="absolute inset-0 w-full h-full object-cover">
         <div class="absolute inset-0 bg-gradient-to-r from-charcoal/85 via-brown/65 to-charcoal/45"></div>
 
@@ -71,7 +77,7 @@
                     History of the Festival
                 </span>
 
-                <h1 class="font-serif text-4xl md:text-6xl xl:text-7xl text-white leading-[0.95] mb-5 max-w-2xl">
+                <h1 class="page-hero-title font-serif text-4xl md:text-6xl xl:text-7xl text-white leading-[0.95] mb-5 max-w-2xl">
                     The Story Behind Binirayan
                 </h1>
 
@@ -86,12 +92,15 @@
 
         <!-- INTRO -->
         <section class="max-w-4xl mx-auto text-center mb-16 md:mb-20">
-            <span class="text-orange font-bold uppercase tracking-[0.24em] text-xs">Historical Background</span>
-            <h2 class="font-serif text-3xl md:text-5xl text-brown mt-3 mb-5">From Legend to Cultural Memory</h2>
+            <span class="text-deepRed font-bold uppercase tracking-[0.24em] text-xs">Historical Background</span>
+            <h2 class="festive-heading font-serif text-3xl md:text-5xl text-brown mt-3 mb-5">From Legend to Cultural Memory</h2>
             <p class="text-lg leading-relaxed text-charcoal/80">
                 The history remembered through Binirayan lives at the meeting point of legend, oral tradition, and regional cultural memory. For Antique&ntilde;os, the story of the Datus is not only about origins, but also about identity, migration, resilience, and the meaning of belonging.
             </p>
         </section>
+
+        <!-- Sea waves divider: the datus arrived by sea -->
+        <div class="wave-divider mb-12 md:mb-16" aria-hidden="true"></div>
 
         <!-- TIMELINE STORY -->
         <section class="space-y-16 md:space-y-20">
@@ -99,8 +108,17 @@
             <!-- Arrival -->
             <div class="grid lg:grid-cols-[1.05fr_0.95fr] gap-10 lg:gap-14 items-center">
                 <div class="space-y-5">
-                    <span class="text-gold font-bold uppercase tracking-[0.2em] text-xs">Chapter 1</span>
-                    <h2 class="font-serif text-3xl md:text-5xl text-deepRed leading-tight">
+                    <!-- Balangay boat motif (inline SVG, decoration only) -->
+                    <svg class="boat-motif" viewBox="0 0 140 80" aria-hidden="true" focusable="false">
+                        <path d="M70 52 V10" stroke="#6B4F3A" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M73 12 L106 20 L100 46 L73 48 Z" fill="#8C2F1B"/>
+                        <path d="M73 24 L103 30 M73 36 L101 39" stroke="#D4A017" stroke-width="2"/>
+                        <path d="M18 52 Q70 64 122 52 L113 61 Q70 72 27 61 Z" fill="#6B4F3A"/>
+                        <path d="M0 68 Q17 60 35 68 T70 68 T105 68 T140 68" fill="none" stroke="#1E5A7A" stroke-width="2" stroke-opacity=".7"/>
+                        <path d="M10 76 Q27 70 45 76 T80 76 T115 76" fill="none" stroke="#1E5A7A" stroke-width="2" stroke-opacity=".35"/>
+                    </svg>
+                    <span class="text-deepRed font-bold uppercase tracking-[0.2em] text-xs">Chapter 1</span>
+                    <h2 class="festive-heading font-serif text-3xl md:text-5xl text-brown leading-tight">
                         The Arrival of the Datus
                     </h2>
                     <p class="text-charcoal/85 text-lg leading-relaxed">
@@ -123,8 +141,8 @@
                 </div>
 
                 <div class="space-y-5 order-1 lg:order-2">
-                    <span class="text-orange font-bold uppercase tracking-[0.2em] text-xs">Chapter 2</span>
-                    <h2 class="font-serif text-3xl md:text-5xl text-deepRed leading-tight">
+                    <span class="text-deepRed font-bold uppercase tracking-[0.2em] text-xs">Chapter 2</span>
+                    <h2 class="festive-heading font-serif text-3xl md:text-5xl text-brown leading-tight">
                         The Maragtas Tradition
                     </h2>
                     <p class="text-charcoal/85 text-lg leading-relaxed">
@@ -138,7 +156,7 @@
 
             <!-- Cultural Note -->
             <div class="bg-white rounded-2xl shadow-lg border-l-4 border-gold p-6 md:p-8">
-                <span class="text-orange font-bold uppercase tracking-[0.22em] text-xs">Cultural Note</span>
+                <span class="text-deepRed font-bold uppercase tracking-[0.22em] text-xs">Cultural Note</span>
                 <h3 class="font-serif text-2xl md:text-3xl text-brown mt-3 mb-4">Legend, Tradition, and Memory</h3>
                 <p class="text-charcoal/80 leading-relaxed mb-4">
                     The story of the Ten Bornean Datus remains deeply embedded in the cultural memory of Panay and Antique. For many communities, it continues to function as a symbolic origin story that expresses ideas of migration, leadership, settlement, and identity.
@@ -151,8 +169,8 @@
             <!-- Festival creation -->
             <div class="bg-white rounded-3xl shadow-2xl border-t-8 border-gold p-8 md:p-12">
                 <div class="max-w-4xl mx-auto text-center">
-                    <span class="text-orange font-bold uppercase tracking-[0.24em] text-xs">Chapter 3</span>
-                    <h2 class="font-serif text-3xl md:text-5xl text-brown mt-3 mb-6">The Establishment of Binirayan Festival</h2>
+                    <span class="text-deepRed font-bold uppercase tracking-[0.24em] text-xs">Chapter 3</span>
+                    <h2 class="festive-heading font-serif text-3xl md:text-5xl text-brown mt-3 mb-6">The Establishment of Binirayan Festival</h2>
                     <p class="text-lg text-charcoal/85 leading-relaxed mb-5">
                         The modern Binirayan Festival was established in <strong>1974</strong> under the leadership of Governor Evelio B. Javier. It was conceived as a cultural celebration that would strengthen Antique&ntilde;o pride, honor remembered Malay roots, and provide the province with a unifying festival of heritage and identity.
                     </p>
@@ -166,35 +184,37 @@
             </div>
         </section>
 
+        <div class="wave-divider mt-16 md:mt-20" aria-hidden="true"></div>
+
         <!-- LEGACY SECTION -->
         <section class="mt-20 md:mt-24">
             <div class="text-center max-w-3xl mx-auto mb-12">
-                <span class="text-orange font-bold uppercase tracking-[0.24em] text-xs">Enduring Legacy</span>
-                <h2 class="font-serif text-3xl md:text-5xl text-brown mt-3 mb-4">Why the History Still Matters</h2>
+                <span class="text-deepRed font-bold uppercase tracking-[0.24em] text-xs">Enduring Legacy</span>
+                <h2 class="festive-heading font-serif text-3xl md:text-5xl text-brown mt-3 mb-4">Why the History Still Matters</h2>
                 <p class="text-charcoal/80 leading-relaxed text-lg">
                     Binirayan continues to matter because it transforms remembered history into living cultural identity.
                 </p>
             </div>
 
             <div class="grid md:grid-cols-3 gap-6">
-                <div class="bg-white rounded-2xl p-8 shadow-lg border-t-4 border-deepRed">
-                    <div class="text-3xl mb-4">&#128220;</div>
+                <div class="festive-card bg-white rounded-2xl p-8 shadow-lg border-t-4 border-deepRed">
+                    <div class="card-icon text-deepRed" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h11a2 2 0 0 1 2 2v1.5h-4"/><path d="M16 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1.5h10V18a2 2 0 0 0 2 2"/><path d="M7 4a2 2 0 0 0-2 2v10.5"/><path d="M9 9h4.5M9 12.5h4.5"/></svg></div>
                     <h3 class="font-serif text-2xl text-brown mb-3">Memory</h3>
                     <p class="text-charcoal/75 leading-relaxed">
                         It preserves stories that remain central to Antique's collective memory and cultural imagination.
                     </p>
                 </div>
 
-                <div class="bg-white rounded-2xl p-8 shadow-lg border-t-4 border-gold">
-                    <div class="text-3xl mb-4">&#127963;&#65039;</div>
+                <div class="festive-card bg-white rounded-2xl p-8 shadow-lg border-t-4 border-gold">
+                    <div class="card-icon text-gold" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18L12 4z"/><path d="M5 10v9M9.5 10v9M14.5 10v9M19 10v9"/><path d="M3 21h18"/></svg></div>
                     <h3 class="font-serif text-2xl text-brown mb-3">Identity</h3>
                     <p class="text-charcoal/75 leading-relaxed">
                         It connects today's generation with the province's roots, values, and shared sense of belonging.
                     </p>
                 </div>
 
-                <div class="bg-white rounded-2xl p-8 shadow-lg border-t-4 border-seaBlue">
-                    <div class="text-3xl mb-4">&#127881;</div>
+                <div class="festive-card bg-white rounded-2xl p-8 shadow-lg border-t-4 border-seaBlue">
+                    <div class="card-icon text-seaBlue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4.5-12 7.5 7.5z"/><path d="M14 3v2.5M19 8.5h2.5M16.5 6.5l2-2M13.5 9.5l3.5-3.5"/></svg></div>
                     <h3 class="font-serif text-2xl text-brown mb-3">Celebration</h3>
                     <p class="text-charcoal/75 leading-relaxed">
                         It turns historical memory into a public celebration that unites communities across Antique.
@@ -207,7 +227,7 @@
         <section class="mt-20 md:mt-24">
             <div class="bg-charcoal text-white rounded-3xl px-8 md:px-14 py-12 shadow-2xl text-center">
                 <span class="text-gold uppercase tracking-[0.25em] text-xs font-bold">Continue Exploring</span>
-                <h2 class="font-serif text-3xl md:text-5xl mt-4 mb-5">See How History Lives Through Celebration</h2>
+                <h2 class="festive-heading font-serif text-3xl md:text-5xl mt-4 mb-5">See How History Lives Through Celebration</h2>
                 <p class="text-sand/75 max-w-2xl mx-auto leading-relaxed mb-8">
                     Explore the events, performances, and festival moments that continue to bring Binirayan's story to life.
                 </p>
@@ -215,7 +235,7 @@
                     <a href="events.html" class="bg-gold text-charcoal hover:bg-white px-8 py-4 rounded-full font-semibold transition-all duration-300">
                         View Events
                     </a>
-                    <a href="gallery.html" class="bg-deepRed hover:bg-orange text-white px-8 py-4 rounded-full font-semibold transition-all duration-300">
+                    <a href="gallery.html" class="btn-festive bg-deepRed hover:bg-orange text-white px-8 py-4 rounded-full font-semibold transition-all duration-300">
                         See Gallery
                     </a>
                     <a href="about.html" class="border border-white/30 hover:border-gold hover:text-gold px-8 py-4 rounded-full font-semibold transition-all duration-300">
@@ -227,15 +247,15 @@
     </main>
 
     <!-- ========== FOOTER (Shared Site Footer) ========== -->
-<footer class="bg-charcoal text-sand pt-16 pb-8 px-6">
+<footer class="woven-edge-top relative bg-charcoal text-sand pt-16 pb-8 px-6">
         <div class="container mx-auto grid md:grid-cols-4 gap-12 mb-12 border-b border-gray-700 pb-12">
             <div class="col-span-1">
-                <div class="flex items-center space-x-3 mb-6">
-                    <div class="w-10 h-10 bg-gold rounded-full overflow-hidden flex items-center justify-center border-2 border-white shadow-lg">
+                <a href="index.html" class="nav-logo-link inline-flex items-center space-x-3 mb-6" aria-label="Binirayan Festival, go to home page">
+                    <div class="nav-logo-mark transition w-10 h-10 bg-gold rounded-full overflow-hidden flex items-center justify-center border-2 border-white shadow-lg">
                         <img src="../images/logo/ChatGPT Image Apr 2, 2026, 10_10_58 PM.webp" alt="Binirayan Logo" class="w-full h-full object-cover rounded-full">
                     </div>
                     <span class="font-serif text-xl tracking-widest text-white">BINIRAYAN</span>
-                </div>
+                </a>
                 <p class="text-sm text-gray-400 leading-relaxed italic">
                     The Binirayan Festival celebrates the historic arrival of the ten Bornean Datus in the island of Panay.
                 </p>
@@ -248,6 +268,8 @@
                     <li><a href="history.html" class="hover:text-gold transition">History of Binirayan</a></li>
                     <li><a href="events.html" class="hover:text-gold transition">Full Schedule</a></li>
                     <li><a href="gallery.html" class="hover:text-gold transition">Photo Gallery</a></li>
+                    <!-- Entrance to the admin panel (php/admin/ opens the Admin Portal login) -->
+                    <li><a href="../php/admin/" class="inline-flex items-center gap-1.5 hover:text-gold transition"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Admin Portal</a></li>
                 </ul>
             </div>
 
@@ -298,11 +320,11 @@
             </div>
         </div>
 
-        <div class="text-center text-xs text-gray-500">
+        <div class="text-center text-xs text-gray-400">
             <p>&copy; 2026 Binirayan Festival. All Rights Reserved.</p>
-            <p class="mt-2 text-gold/50 italic">Note: This is a school project for WS101.</p>
+            <p class="mt-2 text-gold italic">Note: This is a school project for WS101.</p>
         </div>
     </footer>
-    <script src="../js/script.js"></script>
+    <script src="../js/script.js?v=26"></script>
 </body>
 </html>

@@ -1,0 +1,49 @@
+/* =========================================================
+   css/index.css — styles used only on the Home page (html/index.html)
+   Shared styles: css/style.css and css/festive.css
+========================================================= */
+
+/* The news preview is filled by js/index.js. Keep some height
+   while it loads so the page does not jump. */
+#home-news {
+    min-height: 12rem;
+}
+
+/* The loading text sits on the dark News section */
+#home-news .data-loading {
+    color: rgba(242, 227, 198, 0.7);
+}
+
+/* ---------------------------------------------------------
+   COUNTDOWN boxes
+--------------------------------------------------------- */
+.countdown-box {
+    padding: 1.25rem 0.5rem 1rem;
+    border-radius: 1rem;
+    background: linear-gradient(to bottom, #ffffff, rgba(242, 227, 198, 0.6));
+    border: 1px solid rgba(212, 160, 23, 0.45);
+    border-top: 4px solid #D4A017;
+}
+
+.countdown-number {
+    display: block;
+    font-family: 'Cinzel', serif;
+    font-size: 2.75rem;
+    line-height: 1;
+    color: #8C2F1B;
+    font-variant-numeric: tabular-nums;
+}
+
+.countdown-unit {
+    display: block;
+    margin-top: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #6B4F3A;
+}
+
+@media (min-width: 768px) {
+    .countdown-number { font-size: 3.5rem; }
+}

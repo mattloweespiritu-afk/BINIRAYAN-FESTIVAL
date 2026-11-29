@@ -1,0 +1,80 @@
+{
+    "categories": {
+        "performances": "Performances",
+        "heritage": "Heritage",
+        "community": "Community",
+        "festival": "Festival Highlights"
+    },
+    "photos": [
+        {
+            "title": "Binirayan Showcase",
+            "caption": "A vibrant festival highlight capturing movement, costume, and celebration.",
+            "image": "images/photos/Binirayan_Festival_of_Antique.webp",
+            "category": "festival",
+            "category_label": "Festival Highlights"
+        },
+        {
+            "title": "Heritage Monument",
+            "caption": "A strong visual symbol of Antique's remembered history and identity.",
+            "image": "images/photos/530936795_1086006340338670_1975303508160695955_n.webp",
+            "category": "heritage",
+            "category_label": "Heritage"
+        },
+        {
+            "title": "Dance Performance",
+            "caption": "Movement, rhythm, and costume come together in festival performance.",
+            "image": "images/photos/7217076_begjnq4689_l.webp",
+            "category": "performances",
+            "category_label": "Performances"
+        },
+        {
+            "title": "Festival Celebration",
+            "caption": "A festival moment filled with public energy and celebration.",
+            "image": "images/photos/488227200_1076942467811309_5477980145151033462_n.webp",
+            "category": "community",
+            "category_label": "Community"
+        },
+        {
+            "title": "Festival Atmosphere",
+            "caption": "A colorful scene that reflects the excitement of Binirayan.",
+            "image": "images/photos/600276454_1435629227929225_4529162008260032033_n.webp",
+            "category": "festival",
+            "category_label": "Festival Highlights"
+        },
+        {
+            "title": "Ati Heritage",
+            "caption": "A cultural image reflecting the heritage dimension of the festival story.",
+            "image": "images/photos/ati.webp",
+            "category": "heritage",
+            "category_label": "Heritage"
+        },
+        {
+            "title": "Festival Scene",
+            "caption": "A lively look into the visual identity of the celebration.",
+            "image": "images/photos/binirayan festival.webp",
+            "category": "festival",
+            "category_label": "Festival Highlights"
+        },
+        {
+            "title": "Festival Highlights",
+            "caption": "A visual highlight from the broader celebration.",
+            "image": "images/photos/images (2) (1).webp",
+            "category": "festival",
+            "category_label": "Festival Highlights"
+        },
+        {
+            "title": "Performance Detail",
+            "caption": "A closer look at movement, costume, and stage presence.",
+            "image": "images/photos/messengercreationa491d525-c15f-4ad0-b8ef-eaa160b7ad0d.webp",
+            "category": "performances",
+            "category_label": "Performances"
+        }
+    ],
+    "videos": [
+        {
+            "title": "Festival in Motion",
+            "caption": "A featured Binirayan performance: the movement, music, and atmosphere of the celebration.",
+            "file": "videos/snaptik_7588341116596931847_v3.mp4"
+        }
+    ]
+}

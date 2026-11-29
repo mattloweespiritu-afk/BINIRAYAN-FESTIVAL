@@ -1,0 +1,449 @@
+/* =========================================================
+   Binirayan Festival - Festive Layer
+   ---------------------------------------------------------
+   Shared festive decorations for the public site AND the
+   admin panel. Every decoration here is:
+     - made with CSS or inline SVG (no image files)
+     - pointer-events: none, so it never blocks a click
+     - placed behind or beside text, never on top of it
+     - switched off for prefers-reduced-motion (bottom of file)
+
+   Contents
+     1. Weave colours (patadyong pattern)
+     2. Woven edges: navbar bottom, footer top, admin strips
+     3. Banderitas (festival bunting)
+     4. Sea waves divider
+     5. Sun burst behind hero titles
+     6. Festive section headings (flourish)
+     7. Warm cards (corner weave, lift, glow)
+     8. Festive buttons (gradient + shine)
+     9. Admin icons
+    10. Confetti (used by js/festive.js)
+    11. Small screens
+    12. Reduced motion
+========================================================= */
+
+
+/* ---------------------------------------------------------
+   1. WEAVE COLOURS
+   Antique is known for its handwoven patadyong cloth.
+   This stripe order (deep red, gold, sea blue, orange,
+   brown) is reused for every woven detail on the site.
+   Colours come from js/tailwind-config.js.
+--------------------------------------------------------- */
+:root {
+    --weave: repeating-linear-gradient(
+        90deg,
+        #8C2F1B 0 18px,
+        #D4A017 18px 22px,
+        #8C2F1B 22px 34px,
+        #1E5A7A 34px 40px,
+        #D96C1F 40px 48px,
+        #6B4F3A 48px 52px
+    );
+
+    /* Same colours as horizontal bands, for the small ribbon tab on cards */
+    --weave-ribbon: repeating-linear-gradient(
+        180deg,
+        #8C2F1B 0 5px,
+        #D4A017 5px 7px,
+        #1E5A7A 7px 10px,
+        #D96C1F 10px 13px
+    );
+}
+
+
+/* ---------------------------------------------------------
+   2. WOVEN EDGES
+   .patadyong-band      a solid strip (admin sidebar, login card)
+   .woven-edge-bottom   a thin strip on the bottom edge (navbar)
+   .woven-edge-top      a strip on the top edge (footer)
+   The element using the edge classes must already be
+   positioned (fixed / sticky / relative) in its markup.
+--------------------------------------------------------- */
+.patadyong-band {
+    height: 10px;
+    background: var(--weave);
+}
+
+.woven-edge-bottom::after,
+.woven-edge-top::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    background: var(--weave);
+    pointer-events: none;
+}
+
+.woven-edge-bottom::after {
+    bottom: 0;
+    height: 4px;
+}
+
+.woven-edge-top::before {
+    top: 0;
+    height: 6px;
+}
+
+
+/* ---------------------------------------------------------
+   3. BANDERITAS (festival bunting)
+   One SVG "tile" of 5 triangle flags on a sagging string,
+   repeated across the width. Sways once on page load.
+     .banderitas          full width, at the top of a hero
+     .banderitas--short   one short string above a heading
+     .banderitas--flush   sits right at the top of its box
+--------------------------------------------------------- */
+.banderitas {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 5.25rem;              /* just below the fixed navbar */
+    height: 36px;
+    z-index: 5;                /* above the photo, below the hero text (z-10) */
+    pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 36'%3E%3Cpath d='M0 3 Q80 15 160 3' fill='none' stroke='%23F2E3C6' stroke-opacity='.7' stroke-width='1.2'/%3E%3Cpath d='M6 5 H26 L16 25Z' fill='%238C2F1B'/%3E%3Cpath d='M38 8 H58 L48 28Z' fill='%23D4A017'/%3E%3Cpath d='M70 9 H90 L80 29Z' fill='%231E5A7A'/%3E%3Cpath d='M102 8 H122 L112 28Z' fill='%23D96C1F'/%3E%3Cpath d='M134 5 H154 L144 25Z' fill='%23F2E3C6'/%3E%3C/svg%3E")
+                repeat-x left top / 160px 36px;
+    transform-origin: top center;
+    animation: bunting-sway 2.4s ease-in-out 0.3s 1;
+}
+
+/* Inner-page heroes that hold bunting keep their text below it,
+   so the flags never touch the title, even on short screens.
+   (The homepage hero has no text, so it is skipped.) */
+header:not(#hero-section):has(> .banderitas) {
+    padding-top: 8.5rem;
+}
+
+/* Short string above a heading. Sits on light AND dark sections, so the
+   string is gold and the 5th flag is deep red (the sand-coloured flag of the
+   long bunting disappeared on the sand background and looked off-centre). */
+.banderitas--short {
+    position: relative;
+    top: auto;
+    width: 160px;
+    margin: 0 auto 1rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 36'%3E%3Cpath d='M0 3 Q80 15 160 3' fill='none' stroke='%23D4A017' stroke-opacity='.8' stroke-width='1.2'/%3E%3Cpath d='M6 5 H26 L16 25Z' fill='%238C2F1B'/%3E%3Cpath d='M38 8 H58 L48 28Z' fill='%23D4A017'/%3E%3Cpath d='M70 9 H90 L80 29Z' fill='%231E5A7A'/%3E%3Cpath d='M102 8 H122 L112 28Z' fill='%23D96C1F'/%3E%3Cpath d='M134 5 H154 L144 25Z' fill='%238C2F1B'/%3E%3C/svg%3E");
+}
+
+.banderitas--flush {
+    top: 1.5rem;
+}
+
+@keyframes bunting-sway {
+    0%   { transform: skewX(0deg); }
+    30%  { transform: skewX(4deg); }
+    60%  { transform: skewX(-3deg); }
+    100% { transform: skewX(0deg); }
+}
+
+
+/* ---------------------------------------------------------
+   4. SEA WAVES + BOAT
+   Binirayan remembers the ten Bornean datus who arrived
+   by sea, so soft sea-blue wave lines separate sections.
+--------------------------------------------------------- */
+.wave-divider {
+    height: 56px;
+    pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 56'%3E%3Cpath d='M0 22 Q30 10 60 22 T120 22 T180 22 T240 22' fill='none' stroke='%231E5A7A' stroke-opacity='.55' stroke-width='2'/%3E%3Cpath d='M-30 38 Q0 26 30 38 T90 38 T150 38 T210 38 T270 38' fill='none' stroke='%231E5A7A' stroke-opacity='.3' stroke-width='2'/%3E%3C/svg%3E")
+                repeat-x center / 240px 56px;
+}
+
+/* The balangay boat motif is only on the History page,
+   so its styles are in css/history.css */
+
+
+/* ---------------------------------------------------------
+   5. SUN BURST behind the inner-page hero titles
+   A soft ring of gold rays with a warm orange glow.
+   isolation: isolate keeps the burst BEHIND the title text
+   but still above the dark photo overlay.
+--------------------------------------------------------- */
+.page-hero-title {
+    position: relative;
+    isolation: isolate;
+}
+
+.page-hero-title::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    width: 24rem;
+    height: 24rem;
+    left: -7rem;
+    top: 50%;
+    transform: translateY(-50%);
+    border-radius: 50%;
+    pointer-events: none;
+    background:
+        radial-gradient(circle, rgba(217, 108, 31, 0.38) 0 18%, transparent 55%),
+        repeating-conic-gradient(rgba(212, 160, 23, 0.30) 0deg 5deg, transparent 5deg 15deg);
+    -webkit-mask: radial-gradient(circle, #000 0 30%, transparent 70%);
+            mask: radial-gradient(circle, #000 0 30%, transparent 70%);
+    animation: burst-in 1.2s ease-out 1;
+}
+
+@keyframes burst-in {
+    from { opacity: 0; transform: translateY(-50%) scale(0.7); }
+    to   { opacity: 1; transform: translateY(-50%) scale(1); }
+}
+
+
+/* ---------------------------------------------------------
+   6. FESTIVE SECTION HEADINGS
+   A gold line with a small woven diamond under the heading.
+   Left-aligned by default; centred when the heading sits
+   inside a .text-center block.
+--------------------------------------------------------- */
+.festive-heading::after {
+    content: '';
+    display: block;
+    width: 8rem;
+    height: 14px;
+    margin-top: 1rem;
+    pointer-events: none;
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M7 0L14 7L7 14L0 7Z' fill='%23D4A017'/%3E%3Cpath d='M7 3.5L10.5 7L7 10.5L3.5 7Z' fill='%238C2F1B'/%3E%3C/svg%3E")
+            left center / 14px 14px no-repeat,
+        linear-gradient(90deg, #D4A017 0 70%, transparent)
+            left center / 100% 2px no-repeat;
+}
+
+.text-center .festive-heading::after,
+.festive-heading.text-center::after {
+    margin-left: auto;
+    margin-right: auto;
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M7 0L14 7L7 14L0 7Z' fill='%23D4A017'/%3E%3Cpath d='M7 3.5L10.5 7L7 10.5L3.5 7Z' fill='%238C2F1B'/%3E%3C/svg%3E")
+            center / 14px 14px no-repeat,
+        linear-gradient(90deg, transparent, #D4A017 25%, #D4A017 75%, transparent)
+            center / 100% 2px no-repeat;
+}
+
+
+/* ---------------------------------------------------------
+   7. WARM CARDS
+   .festive-card is the new card class; the existing
+   .festival-card and .info-card get the same treatment:
+   a small woven ribbon tab, a slight lift and a warm glow.
+   .card-icon is the round badge that holds a card's SVG icon.
+--------------------------------------------------------- */
+.festive-card,
+.festival-card,
+.info-card {
+    position: relative;
+}
+
+.festive-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Woven ribbon tab hanging from the top edge, near the right.
+   The clip-path cuts a notch in the bottom, like a ribbon end.
+   It is short (1.4rem), so it stays inside the card's padding
+   and never touches the text. */
+.festive-card::before,
+.festival-card::before,
+.info-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 1.5rem;
+    width: 0.9rem;
+    height: 1.4rem;
+    background: var(--weave-ribbon);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Round icon badge. The icon colour comes from a Tailwind text
+   class on the badge (text-gold, text-seaBlue...), and the badge
+   uses that same colour for its ring and a soft tint behind it. */
+.card-icon {
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.25rem;
+    border: 2px solid currentColor;
+    background: #F2E3C6;                                     /* fallback for old browsers */
+    background: color-mix(in srgb, currentColor 10%, #ffffff);
+}
+
+.card-icon svg {
+    width: 1.6rem;
+    height: 1.6rem;
+}
+
+.festive-card:hover {
+    transform: translateY(-6px);
+}
+
+.festive-card:hover,
+.festival-card:hover,
+.info-card:hover {
+    box-shadow:
+        0 18px 36px rgba(140, 47, 27, 0.16),
+        0 0 0 1px rgba(212, 160, 23, 0.55);
+}
+
+
+/* ---------------------------------------------------------
+   8. FESTIVE BUTTONS (main call-to-action buttons only)
+   Deep red to orange gradient with a gold inner ring.
+   On hover a soft light "shine" sweeps across.
+   The shine uses z-index: -1 inside an isolated button,
+   so it passes over the background but under the text.
+--------------------------------------------------------- */
+.btn-festive {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background-image: linear-gradient(120deg, #8C2F1B 0%, #8C2F1B 35%, #D96C1F 100%);
+    box-shadow:
+        inset 0 0 0 2px rgba(212, 160, 23, 0.75),
+        0 10px 22px rgba(140, 47, 27, 0.25);
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.25);
+}
+
+.btn-festive::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    bottom: 0;
+    left: -60%;
+    width: 40%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+    transform: skewX(-20deg);
+    pointer-events: none;
+}
+
+.btn-festive:hover {
+    transform: translateY(-1px);
+    box-shadow:
+        inset 0 0 0 2px #D4A017,
+        0 14px 28px rgba(217, 108, 31, 0.35);
+}
+
+.btn-festive:hover::after {
+    left: 120%;
+    transition: left 0.6s ease;
+}
+
+.btn-festive:focus-visible {
+    outline: 3px solid #D4A017;
+    outline-offset: 3px;
+}
+
+
+/* ---------------------------------------------------------
+   9. ADMIN ICONS (dashboard stat tiles)
+--------------------------------------------------------- */
+.festive-icon {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 999px;
+    background: rgba(242, 227, 198, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.festive-icon svg {
+    width: 1.4rem;
+    height: 1.4rem;
+}
+
+
+/* ---------------------------------------------------------
+   10. CONFETTI
+   js/festive.js adds a .confetti-layer full of
+   .confetti-piece spans, then removes it after 4 seconds.
+   Each piece gets its own speed, delay, spin and drift
+   through CSS custom properties (--fall-duration etc.).
+--------------------------------------------------------- */
+.confetti-layer {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 80;
+}
+
+.confetti-piece {
+    position: absolute;
+    top: -16px;
+    width: 8px;
+    height: 12px;
+    border-radius: 2px;
+    animation: confetti-fall var(--fall-duration, 2.4s) cubic-bezier(0.25, 0.6, 0.5, 1) var(--fall-delay, 0s) forwards;
+}
+
+@keyframes confetti-fall {
+    0%   { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 1; }
+    85%  { opacity: 1; }
+    100% { transform: translate3d(var(--drift, 0px), 105vh, 0) rotate(var(--spin, 360deg)); opacity: 0; }
+}
+
+
+/* ---------------------------------------------------------
+   11. SMALL SCREENS: lighter decorations
+--------------------------------------------------------- */
+@media (max-width: 639px) {
+    /* Bunting is smaller; on inner-page heroes it is hidden
+       so it never crowds the title text. The homepage hero
+       (video only, no text) keeps it. */
+    .banderitas {
+        top: 5rem;
+        height: 26px;
+        background-size: 116px 26px;
+    }
+
+    header:not(#hero-section) > .banderitas:not(.banderitas--short) {
+        display: none;
+    }
+
+    .wave-divider {
+        height: 40px;
+        background-size: 180px 40px;
+    }
+
+    .page-hero-title::before {
+        display: none;
+    }
+}
+
+
+/* ---------------------------------------------------------
+   12. REDUCED MOTION
+   Visitors who ask their device for less motion get no
+   sway, bob, burst, shine, lift or confetti.
+--------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+    .banderitas,
+    .page-hero-title::before,
+    .confetti-piece {
+        animation: none !important;
+    }
+
+    .confetti-layer {
+        display: none !important;
+    }
+
+    .btn-festive:hover,
+    .festive-card:hover {
+        transform: none !important;
+    }
+
+    .btn-festive:hover::after {
+        transition: none !important;
+        left: -60%;
+    }
+}

@@ -1,0 +1,27 @@
+/* =========================================================
+   css/events.css — styles used only on the Events page (html/events.html)
+   Shared styles: css/style.css and css/festive.css
+========================================================= */
+
+/* The schedule is filled by js/events.js. Keep some height
+   while it loads so the page does not jump. */
+#events-feed {
+    min-height: 16rem;
+}
+
+/* Schedule cards (js/events.js)
+   .is-next = the next event: gold outline so it stands out
+   .is-past = finished: sand background so it looks "done" but stays readable */
+.event-card.is-next {
+    border-color: #D4A017;
+    box-shadow: 0 0 0 2px #D4A017, 0 18px 36px rgba(140, 47, 27, 0.15);
+}
+
+.event-card.is-past {
+    background: rgba(242, 227, 198, 0.45);
+    box-shadow: none;
+}
+
+.event-card.is-past h4 {
+    color: rgba(107, 79, 58, 0.85);
+}

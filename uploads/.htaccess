@@ -1,0 +1,8 @@
+# SECURITY: this folder holds user-uploaded images only.
+# Even if someone managed to upload a script, Apache will refuse to run or serve it.
+<FilesMatch "\.(php\d?|phtml|phar|pl|py|cgi|asp|aspx|sh|htaccess)$">
+    Require all denied
+</FilesMatch>
+
+# Don't show a file listing of this folder
+Options -Indexes

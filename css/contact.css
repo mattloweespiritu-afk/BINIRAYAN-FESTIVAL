@@ -1,0 +1,20 @@
+/* =========================================================
+   css/contact.css — styles used only on the Contact page (html/contact.html)
+   Shared styles: css/style.css and css/festive.css
+========================================================= */
+
+/* A field with an error (js/contact.js adds .is-invalid when
+   php/contact.php says the field is wrong) gets a deep red border. */
+#inquiry-form .is-invalid {
+    border-color: #8C2F1B;
+}
+
+#inquiry-form .is-invalid:focus {
+    box-shadow: 0 0 0 2px rgba(140, 47, 27, 0.35);
+}
+
+/* Disabled "Sending…" button while the message is being sent */
+#inquiry-form button[disabled] {
+    opacity: 0.7;
+    cursor: wait;
+}

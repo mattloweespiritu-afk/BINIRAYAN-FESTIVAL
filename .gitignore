@@ -1,0 +1,6 @@
+# Full database backup: holds admin password hashes and visitor messages.
+# Keep it on your computer / USB only (the public repo must not have it).
+database/binirayan_db_full.sql
+
+# Claude Code's local settings (not part of the website)
+.claude/

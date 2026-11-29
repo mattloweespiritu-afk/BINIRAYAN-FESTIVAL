@@ -189,6 +189,86 @@
 }
 
 /* =========================================
+   Navbar Logo Link (goes to the home page)
+========================================= */
+.nav-logo-link:hover .nav-logo-mark {
+    border-color: #D4A017;
+}
+
+.nav-logo-link:focus-visible {
+    outline: 3px solid #D4A017;
+    outline-offset: 4px;
+    border-radius: 999px;
+}
+
+/* =========================================
+   Scroll Up / Down Buttons (made in js/script.js)
+   z-index 40: above the page, below the navbar (50),
+   mobile menu (60) and gallery lightbox (100).
+========================================= */
+.scroll-buttons {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.scroll-btn {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #1F2937;
+    color: #D4A017;
+    border: 2px solid #D4A017;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+    /* hidden until JS adds .is-visible; visibility also removes it from Tab order */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s, background-color 0.25s ease, color 0.25s ease;
+}
+
+.scroll-btn.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.scroll-btn:hover {
+    background: #D4A017;
+    color: #1F2937;
+}
+
+.scroll-btn:focus-visible {
+    outline: 3px solid #D96C1F;
+    outline-offset: 3px;
+}
+
+.scroll-btn svg {
+    width: 1.35rem;
+    height: 1.35rem;
+}
+
+@media (max-width: 639px) {
+    .scroll-buttons {
+        right: 0.9rem;
+        bottom: 0.9rem;
+    }
+
+    .scroll-btn {
+        width: 2.6rem;
+        height: 2.6rem;
+    }
+}
+
+/* =========================================
    Accessibility / Reduced Motion
 ========================================= */
 @media (prefers-reduced-motion: reduce) {
@@ -209,21 +289,18 @@
     }
 }
 
-/* Gallery filter active state */
-.gallery-filter-btn {
-    transition: all 0.3s ease;
+/* =========================================
+   Loading message (shown until a page's JS has filled in
+   the data from php/ — see js/index.js, js/news.js, ...)
+========================================= */
+.data-loading {
+    text-align: center;
+    padding: 4rem 1.5rem;
+    font-style: italic;
+    color: rgba(31, 41, 55, 0.75);   /* dark enough to read (WCAG AA) */
 }
 
-.gallery-filter-btn:hover {
-    transform: translateY(-2px);
-}
-
-.gallery-item {
-    border-radius: 1.5rem;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.gallery-item:hover {
-    transform: translateY(-2px);
-}
+/* Page-only styles live in their own file:
+   css/index.css, css/about.css, css/history.css, css/events.css,
+   css/gallery.css, css/news.css, css/contact.css */
 

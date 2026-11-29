@@ -1,0 +1,3 @@
+# SECURITY: shared admin files are only included by other PHP pages,
+# never opened directly in the browser.
+Require all denied

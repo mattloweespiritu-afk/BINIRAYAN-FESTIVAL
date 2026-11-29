@@ -1,0 +1,3 @@
+# SECURITY: block browsers from downloading the database setup file.
+# (You import it from your computer in phpMyAdmin, not through the website.)
+Require all denied

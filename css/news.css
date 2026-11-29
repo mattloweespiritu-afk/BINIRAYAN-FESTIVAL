@@ -1,0 +1,42 @@
+/* =========================================================
+   css/news.css — styles used only on the News page (html/news.html)
+   Shared styles: css/style.css and css/festive.css
+========================================================= */
+
+/* The posts are filled by js/news.js. Keep some height
+   while they load so the page does not jump. */
+#news-feed {
+    min-height: 16rem;
+}
+
+/* UPDATE BOARD (js/news.js)
+   Cards sit in rows: 1 per row on phones, 2 on tablets, 3 on laptops.
+   justify-content: center = an unfinished last row (e.g. 2 of 3) is centred,
+   so a single card is never left alone at the left edge. */
+.news-board {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+.news-board-card {
+    width: 100%;
+}
+
+@media (min-width: 768px) {
+    .news-board-card { width: calc((100% - 1.5rem) / 2); }
+}
+
+@media (min-width: 1280px) {
+    .news-board-card { width: calc((100% - 3rem) / 3); }
+}
+
+/* Banner for posts without an image: deep red to brown with a soft woven
+   (patadyong-style) check, so it reads as decoration, not as a photo */
+.news-banner {
+    background:
+        repeating-linear-gradient(90deg, rgba(212, 160, 23, 0.16) 0 6px, transparent 6px 26px),
+        repeating-linear-gradient(0deg, rgba(242, 227, 198, 0.10) 0 6px, transparent 6px 26px),
+        linear-gradient(135deg, #8C2F1B 0%, #6B4F3A 100%);
+}
