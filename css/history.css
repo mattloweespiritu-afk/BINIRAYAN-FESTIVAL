@@ -40,10 +40,11 @@
     to   { transform: translateX(70px); }
 }
 
-/* Hidden on small screens to keep the page light */
+/* Phones: a little smaller, still sailing */
 @media (max-width: 639px) {
     .boat-motif {
-        display: none;
+        width: 110px;
+        height: 63px;
     }
 }
 
