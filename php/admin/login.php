@@ -85,9 +85,9 @@ $icon   = 'w-5 h-5 shrink-0 mt-0.5';
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="../../js/tailwind-config.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="../../css/style.css?v=29" />
-    <link rel="stylesheet" href="../../css/festive.css?v=29" />
-    <link rel="stylesheet" href="../../css/admin.css?v=29" />
+    <link rel="stylesheet" href="../../css/style.css?v=30" />
+    <link rel="stylesheet" href="../../css/festive.css?v=30" />
+    <link rel="stylesheet" href="../../css/admin.css?v=30" />
 </head>
 <body class="admin-body bg-sand text-charcoal font-sans min-h-screen">
 
@@ -216,6 +216,6 @@ $icon   = 'w-5 h-5 shrink-0 mt-0.5';
     </main>
 
     <!-- Eye button to show/hide passwords -->
-    <script src="../../js/password-toggle.js?v=29"></script>
+    <script src="../../js/password-toggle.js?v=30"></script>
 </body>
 </html>

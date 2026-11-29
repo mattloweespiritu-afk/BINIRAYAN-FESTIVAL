@@ -24,5 +24,47 @@
         "start": "2026-12-20T08:00:00+08:00",
         "year": "2026"
     },
-    "hero_video": "videos/AQOSZ5Fg8iqethlPfujHWCHJHyvoBMXc-Txc7EnBqqzMu2zer3rrdjMPtLD4QlLLPfjqqT_mi5d4WasRpg8IAdEPWCwUmsXO5P-QvSBqZXLWsA.mp4"
+    "hero_video": "videos/AQOSZ5Fg8iqethlPfujHWCHJHyvoBMXc-Txc7EnBqqzMu2zer3rrdjMPtLD4QlLLPfjqqT_mi5d4WasRpg8IAdEPWCwUmsXO5P-QvSBqZXLWsA.mp4",
+    "schedule": [
+        {
+            "day": 1,
+            "month_day": "Dec 20",
+            "time": "8:00 AM",
+            "title": "Opening Ceremony and Fluvial Tribute",
+            "description": "A ceremonial opening that honors Antique's remembered heritage through symbolic activity, public gathering, and opening festival rites.",
+            "venue": "Malandog Beach, Hamtic"
+        },
+        {
+            "day": 2,
+            "month_day": "Dec 21",
+            "time": "5:00 PM",
+            "title": "Malay-Ati Competition",
+            "description": "One of the most anticipated festival events, featuring dramatic performance, movement, costume, and community representation.",
+            "venue": "Evelio B. Javier Freedom Park"
+        },
+        {
+            "day": 3,
+            "month_day": "Dec 22",
+            "time": "7:00 PM",
+            "title": "Lin-ay kang Antique Pageant",
+            "description": "A signature pageant event that celebrates grace, representation, and festival pride through a major evening program.",
+            "venue": "Binirayan Gym"
+        },
+        {
+            "day": 4,
+            "month_day": "Dec 23",
+            "time": "2:00 PM",
+            "title": "Street Performances and Cultural Presentations",
+            "description": "Public performances and local presentations fill the festival with rhythm, movement, visibility, and community energy.",
+            "venue": "Major streets and public grounds"
+        },
+        {
+            "day": 5,
+            "month_day": "Dec 24",
+            "time": "6:00 PM",
+            "title": "Closing Program and Community Celebration",
+            "description": "A concluding festival program of gratitude, reflection, and shared celebration that closes the week with community pride.",
+            "venue": "Provincial Capitol Grounds"
+        }
+    ]
 }

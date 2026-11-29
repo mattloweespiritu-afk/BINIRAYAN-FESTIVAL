@@ -25,6 +25,30 @@ function setHeroVideo(file) {
   video.play().catch(() => {});                  // muted video, so autoplay is allowed
 }
 
+// "Highlights of the Celebration" cards: one card per event from Admin > Events.
+// The last day is labelled "Finale". All text is escaped with escapeHtml().
+function showSchedule(schedule) {
+  const box = document.getElementById('home-schedule');
+  if (!box) return;
+
+  if (!schedule || !schedule.length) {
+    box.innerHTML = '<p class="text-center text-charcoal/75">The festival schedule will be announced soon.</p>';
+    return;
+  }
+
+  box.innerHTML = schedule.map((event, i) => {
+    const isFinale = schedule.length > 1 && i === schedule.length - 1;
+    const label = (isFinale ? 'Finale' : 'Day ' + Number(event.day)) + ' &middot; ' + escapeHtml(event.month_day);
+    return `
+      <article class="home-schedule-card festive-card bg-sand/50 border border-gold/20 rounded-2xl p-8 shadow-lg">
+        <span class="text-xs uppercase tracking-[0.25em] text-deepRed font-bold">${label}</span>
+        <h3 class="font-serif text-2xl text-brown mt-3 mb-3">${escapeHtml(event.title)}</h3>
+        <p class="text-sm text-charcoal/75 leading-relaxed">${escapeHtml(event.description)}</p>
+        <p class="text-xs text-brown font-semibold mt-4">${escapeHtml(event.time)} &middot; ${escapeHtml(event.venue)}</p>
+      </article>`;
+  }).join('');
+}
+
 document.addEventListener('DOMContentLoaded', async () => {
   const box = document.getElementById('home-news');
   if (!box) return;
@@ -34,6 +58,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     startCountdown(data.festival);
     setHeroVideo(data.hero_video);
+    showSchedule(data.schedule);
 
     const news = data.news;
 

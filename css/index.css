@@ -47,3 +47,28 @@
 @media (min-width: 768px) {
     .countdown-number { font-size: 3.5rem; }
 }
+
+/* ---------------------------------------------------------
+   SCHEDULE CARDS (filled by js/index.js from Admin > Events)
+   1 per row on phones, 2 on tablets, 3 on laptops.
+   justify-content: center = an unfinished last row is centred.
+--------------------------------------------------------- */
+.home-schedule {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+    min-height: 10rem;
+}
+
+.home-schedule-card {
+    width: 100%;
+}
+
+@media (min-width: 768px) {
+    .home-schedule-card { width: calc((100% - 2rem) / 2); }
+}
+
+@media (min-width: 1024px) {
+    .home-schedule-card { width: calc((100% - 4rem) / 3); }
+}

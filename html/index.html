@@ -11,9 +11,9 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="../js/tailwind-config.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="../css/style.css?v=29" />
-    <link rel="stylesheet" href="../css/festive.css?v=29" />
-    <link rel="stylesheet" href="../css/index.css?v=29" />
+    <link rel="stylesheet" href="../css/style.css?v=30" />
+    <link rel="stylesheet" href="../css/festive.css?v=30" />
+    <link rel="stylesheet" href="../css/index.css?v=30" />
 </head>
 <body class="bg-sand text-charcoal font-sans overflow-x-hidden">
 
@@ -248,42 +248,9 @@
                     </p>
                 </div>
 
-                <div class="grid lg:grid-cols-3 gap-8">
-                    <div class="festive-card bg-sand/50 border border-gold/20 rounded-2xl p-8 shadow-lg">
-                        <span class="text-xs uppercase tracking-[0.25em] text-deepRed font-bold">Day 1</span>
-                        <h3 class="font-serif text-2xl text-brown mt-3 mb-3">Opening Ceremony</h3>
-                        <p class="text-sm text-charcoal/70 leading-relaxed">A formal opening program that welcomes guests, communities, and performers to the celebration.</p>
-                    </div>
-
-                    <div class="festive-card bg-sand/50 border border-gold/20 rounded-2xl p-8 shadow-lg">
-                        <span class="text-xs uppercase tracking-[0.25em] text-deepRed font-bold">Day 2</span>
-                        <h3 class="font-serif text-2xl text-brown mt-3 mb-3">Street Dancing & Parade</h3>
-                        <p class="text-sm text-charcoal/70 leading-relaxed">A colorful showcase of movement, costumes, rhythm, and creative presentations inspired by local culture.</p>
-                    </div>
-
-                    <div class="festive-card bg-sand/50 border border-gold/20 rounded-2xl p-8 shadow-lg">
-                        <span class="text-xs uppercase tracking-[0.25em] text-deepRed font-bold">Day 3</span>
-                        <h3 class="font-serif text-2xl text-brown mt-3 mb-3">Cultural Performances</h3>
-                        <p class="text-sm text-charcoal/70 leading-relaxed">Stage-based performances featuring storytelling, dance, music, and community artistry.</p>
-                    </div>
-
-                    <div class="festive-card bg-sand/50 border border-gold/20 rounded-2xl p-8 shadow-lg">
-                        <span class="text-xs uppercase tracking-[0.25em] text-deepRed font-bold">Day 4</span>
-                        <h3 class="font-serif text-2xl text-brown mt-3 mb-3">Festival Competitions</h3>
-                        <p class="text-sm text-charcoal/70 leading-relaxed">Creative contests and public showcases that encourage participation from schools and local groups.</p>
-                    </div>
-
-                    <div class="festive-card bg-sand/50 border border-gold/20 rounded-2xl p-8 shadow-lg">
-                        <span class="text-xs uppercase tracking-[0.25em] text-deepRed font-bold">Day 5</span>
-                        <h3 class="font-serif text-2xl text-brown mt-3 mb-3">Community Activities</h3>
-                        <p class="text-sm text-charcoal/70 leading-relaxed">Public gatherings, exhibits, and community-centered programs that celebrate Antique&ntilde;o identity.</p>
-                    </div>
-
-                    <div class="festive-card bg-sand/50 border border-gold/20 rounded-2xl p-8 shadow-lg">
-                        <span class="text-xs uppercase tracking-[0.25em] text-deepRed font-bold">Finale</span>
-                        <h3 class="font-serif text-2xl text-brown mt-3 mb-3">Closing Program</h3>
-                        <p class="text-sm text-charcoal/70 leading-relaxed">A concluding celebration of gratitude, pride, reflection, and the continuing spirit of Binirayan.</p>
-                    </div>
+                <!-- SCHEDULE CARDS: filled by js/index.js from the events the admin manages (Admin > Events) -->
+                <div id="home-schedule" class="home-schedule" aria-live="polite">
+                    <p class="data-loading">Loading&hellip;</p>
                 </div>
 
                 <div class="text-center mt-10">
@@ -420,8 +387,8 @@
         </div>
     </footer>
 
-    <script src="../js/script.js?v=29"></script>
-    <script src="../js/festive.js?v=29"></script>
-    <script src="../js/index.js?v=29"></script>
+    <script src="../js/script.js?v=30"></script>
+    <script src="../js/festive.js?v=30"></script>
+    <script src="../js/index.js?v=30"></script>
 </body>
 </html>
