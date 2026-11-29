@@ -9,13 +9,18 @@
 
 // ==================================================================
 //  DATABASE SETTINGS
-//  These are the XAMPP defaults. When you move the site to an online
-//  host, change only these 4 lines to the values your host gives you.
+//  ONLINE HOST: the host's settings are in includes/config.local.php
+//  (copy config.local.example.php). That file is NOT uploaded to
+//  GitHub, so the hosting password stays private.
+//  XAMPP: there is no config.local.php, so the defaults below are used.
 // ==================================================================
-define('DB_HOST', 'localhost');
-define('DB_NAME', 'binirayan_db');
-define('DB_USER', 'root');
-define('DB_PASS', '');          // XAMPP's root user has no password by default
+if (is_file(__DIR__ . '/config.local.php')) {
+    require __DIR__ . '/config.local.php';
+}
+defined('DB_HOST') || define('DB_HOST', 'localhost');
+defined('DB_NAME') || define('DB_NAME', 'binirayan_db');
+defined('DB_USER') || define('DB_USER', 'root');
+defined('DB_PASS') || define('DB_PASS', '');          // XAMPP's root user has no password by default
 
 // Use Philippine time for dates (e.g. "upcoming events", message times)
 date_default_timezone_set('Asia/Manila');
@@ -50,6 +55,6 @@ try {
     exit('<div style="font-family:sans-serif;max-width:560px;margin:80px auto;padding:24px;'
        . 'border-left:4px solid #8C2F1B;background:#F2E3C6;color:#1F2937;">'
        . '<h2 style="margin-top:0;color:#8C2F1B;">The website can&rsquo;t reach the database</h2>'
-       . '<p>Make sure <strong>MySQL</strong> is running in the XAMPP Control Panel and that '
-       . '<strong>binirayan_db</strong> has been imported in phpMyAdmin.</p></div>');
+       . '<p>On XAMPP: make sure <strong>MySQL</strong> is running and <strong>binirayan_db</strong> '
+       . 'has been imported in phpMyAdmin. Online: check the settings in includes/config.local.php.</p></div>');
 }

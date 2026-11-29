@@ -197,7 +197,7 @@ $labelClass = 'block text-xs font-bold uppercase tracking-[0.14em] mb-2 text-bro
 
                 <?php if (!empty($form['file'])): ?>
                     <video controls preload="metadata" class="w-full h-48 object-contain bg-black rounded-xl mb-3">
-                        <source src="../../<?= e($form['file']) ?>">
+                        <source src="<?= e(admin_media_url($form['file'])) ?>">
                     </video>
                 <?php endif; ?>
 
@@ -243,7 +243,7 @@ $labelClass = 'block text-xs font-bold uppercase tracking-[0.14em] mb-2 text-bro
                     <?php $isHero = (bool) $video['is_hero']; ?>
                     <article class="rounded-xl border overflow-hidden bg-sand/30 flex flex-col <?= $isHero ? 'border-gold ring-2 ring-gold/60' : 'border-gold/15' ?>">
                         <video controls preload="metadata" class="w-full h-44 object-contain bg-black">
-                            <source src="../../<?= e($video['file']) ?>">
+                            <source src="<?= e(admin_media_url($video['file'])) ?>">
                         </video>
                         <div class="p-4 flex-1 flex flex-col">
                             <?php if ($isHero): ?>

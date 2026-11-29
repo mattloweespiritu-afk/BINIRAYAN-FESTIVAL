@@ -498,6 +498,15 @@ function upload_video(array $file): array
     return ['ok' => true, 'path' => 'uploads/' . $newName];
 }
 
+/**
+ * Path of a saved photo/video as seen from an admin page (php/admin/).
+ * A full web address ("https://...") is kept as it is.
+ */
+function admin_media_url(string $path): string
+{
+    return preg_match('#^https?://#', $path) ? $path : '../../' . $path;
+}
+
 /** True when the form's file input actually contains a file. */
 function has_upload(string $inputName): bool
 {

@@ -17,7 +17,7 @@ function setHeroVideo(file) {
   if (!video || !file) return;
 
   const source = video.querySelector('source');
-  const wanted = new URL('../' + file, location.href).href;
+  const wanted = new URL(mediaUrl(file), location.href).href;   // mediaUrl(): js/script.js
   if (source && source.src === wanted) return;   // already playing this one
 
   source.src = wanted;

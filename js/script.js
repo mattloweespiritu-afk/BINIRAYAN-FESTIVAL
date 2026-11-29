@@ -433,6 +433,14 @@ function escapeHtml(value) {
   return String(value ?? '').replace(/[&<>"']/g, ch => safe[ch]);
 }
 
+// Path of a photo/video saved in the database, as seen from a page in html/.
+// Usually a file in the website ("videos/clip.mp4" -> "../videos/clip.mp4").
+// A full web address ("https://...") is used as it is (e.g. a big video kept
+// on another host because free hosting limits file sizes).
+function mediaUrl(path) {
+  return /^https?:\/\//.test(path) ? path : '../' + path;
+}
+
 // Escaped text with line breaks kept (like PHP's nl2br(e($text)))
 function textWithBreaks(value) {
   return escapeHtml(value).replace(/\n/g, '<br>');

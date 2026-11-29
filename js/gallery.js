@@ -71,7 +71,7 @@ function showVideos(videos) {
   const player = (video, big) => `
     <figure class="rounded-3xl overflow-hidden shadow-2xl border-4 border-white/70 bg-charcoal">
       <video controls preload="metadata" class="w-full ${big ? 'h-[320px] sm:h-[420px] md:h-[560px] lg:h-[640px]' : 'h-[260px] md:h-[320px]'} object-contain bg-black">
-        <source src="${escapeHtml('../' + video.file)}">
+        <source src="${escapeHtml(mediaUrl(video.file))}">
         Your browser does not support the video tag.
       </video>
       <figcaption class="px-5 py-4 md:px-6 text-white">

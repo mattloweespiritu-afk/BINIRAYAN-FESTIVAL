@@ -4,3 +4,9 @@ database/binirayan_db_full.sql
 
 # Claude Code's local settings (not part of the website)
 .claude/
+
+# Online host database settings (password)
+includes/config.local.php
+
+# Upload folder for the online PHP host (built by tools/build_online_package.py; has password hashes)
+deploy/
