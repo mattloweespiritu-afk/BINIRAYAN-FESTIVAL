@@ -4,18 +4,40 @@
 ========================================================= */
 
 /* Balangay boat motif (inline SVG beside "The Arrival of the Datus").
-   It bobs gently twice on page load, like a boat on the water. */
+   The boat keeps bobbing and rocking gently while the waves drift under it,
+   like a balangay riding the sea. */
 .boat-motif {
     display: block;
     width: 140px;
     height: 80px;
     pointer-events: none;
-    animation: boat-bob 3s ease-in-out 2;
+    overflow: hidden;              /* the long wave lines stay inside the picture */
+}
+
+.boat-hull {
+    transform-box: fill-box;       /* rock around the boat's own centre */
+    transform-origin: 50% 80%;
+    animation: boat-bob 3.2s ease-in-out infinite;
+}
+
+.boat-wave {
+    animation: wave-drift 4s linear infinite;
+}
+
+.boat-wave--back {
+    animation-duration: 6s;        /* the far wave moves slower */
 }
 
 @keyframes boat-bob {
     0%, 100% { transform: translateY(0) rotate(0deg); }
-    50%      { transform: translateY(-4px) rotate(-2deg); }
+    25%      { transform: translateY(-3px) rotate(-3deg); }
+    75%      { transform: translateY(1px) rotate(2deg); }
+}
+
+/* One wave length is 70 units, so moving 70 to the right loops without a jump */
+@keyframes wave-drift {
+    from { transform: translateX(0); }
+    to   { transform: translateX(70px); }
 }
 
 /* Hidden on small screens to keep the page light */
@@ -25,9 +47,10 @@
     }
 }
 
-/* No bobbing for visitors who prefer reduced motion */
+/* No movement for visitors who turned off animations in their device settings */
 @media (prefers-reduced-motion: reduce) {
-    .boat-motif {
+    .boat-hull,
+    .boat-wave {
         animation: none !important;
     }
 }

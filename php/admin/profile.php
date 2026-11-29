@@ -246,6 +246,6 @@ $showErrors = function (array $list): void {
 </div>
 
 <!-- Eye button to show / hide each password -->
-<script src="../../js/password-toggle.js?v=28"></script>
+<script src="../../js/password-toggle.js?v=29"></script>
 
 <?php require __DIR__ . '/includes/layout_bottom.php'; ?>

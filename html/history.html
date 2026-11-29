@@ -10,10 +10,10 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="../js/tailwind-config.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="../css/style.css?v=28">
-    <link rel="stylesheet" href="../css/festive.css?v=28">
+    <link rel="stylesheet" href="../css/style.css?v=29">
+    <link rel="stylesheet" href="../css/festive.css?v=29">
     <link rel="icon" type="image/webp" href="../images/logo/ChatGPT Image Apr 2, 2026, 10_10_58 PM.webp">
-    <link rel="stylesheet" href="../css/history.css?v=28" />
+    <link rel="stylesheet" href="../css/history.css?v=29" />
 </head>
 <body class="bg-sand text-charcoal font-sans overflow-x-hidden">
 
@@ -110,12 +110,16 @@
                 <div class="space-y-5">
                     <!-- Balangay boat motif (inline SVG, decoration only) -->
                     <svg class="boat-motif" viewBox="0 0 140 80" aria-hidden="true" focusable="false">
-                        <path d="M70 52 V10" stroke="#6B4F3A" stroke-width="2.5" stroke-linecap="round"/>
-                        <path d="M73 12 L106 20 L100 46 L73 48 Z" fill="#8C2F1B"/>
-                        <path d="M73 24 L103 30 M73 36 L101 39" stroke="#D4A017" stroke-width="2"/>
-                        <path d="M18 52 Q70 64 122 52 L113 61 Q70 72 27 61 Z" fill="#6B4F3A"/>
-                        <path d="M0 68 Q17 60 35 68 T70 68 T105 68 T140 68" fill="none" stroke="#1E5A7A" stroke-width="2" stroke-opacity=".7"/>
-                        <path d="M10 76 Q27 70 45 76 T80 76 T115 76" fill="none" stroke="#1E5A7A" stroke-width="2" stroke-opacity=".35"/>
+                        <!-- The boat (bobs and rocks: .boat-hull in css/history.css) -->
+                        <g class="boat-hull">
+                            <path d="M70 52 V10" stroke="#6B4F3A" stroke-width="2.5" stroke-linecap="round"/>
+                            <path d="M73 12 L106 20 L100 46 L73 48 Z" fill="#8C2F1B"/>
+                            <path d="M73 24 L103 30 M73 36 L101 39" stroke="#D4A017" stroke-width="2"/>
+                            <path d="M18 52 Q70 64 122 52 L113 61 Q70 72 27 61 Z" fill="#6B4F3A"/>
+                        </g>
+                        <!-- The sea: two wave lines, drawn extra long so they can drift sideways (.boat-wave) -->
+                        <path class="boat-wave" d="M-70 68 Q-53 60 -35 68 T0 68 T35 68 T70 68 T105 68 T140 68 T175 68 T210 68" fill="none" stroke="#1E5A7A" stroke-width="2" stroke-opacity=".7"/>
+                        <path class="boat-wave boat-wave--back" d="M-60 76 Q-43 70 -25 76 T10 76 T45 76 T80 76 T115 76 T150 76 T185 76" fill="none" stroke="#1E5A7A" stroke-width="2" stroke-opacity=".35"/>
                     </svg>
                     <span class="text-deepRed font-bold uppercase tracking-[0.2em] text-xs">Chapter 1</span>
                     <h2 class="festive-heading font-serif text-3xl md:text-5xl text-brown leading-tight">
@@ -325,6 +329,6 @@
             <p class="mt-2 text-gold italic">Note: This is a school project for WS101.</p>
         </div>
     </footer>
-    <script src="../js/script.js?v=28"></script>
+    <script src="../js/script.js?v=29"></script>
 </body>
 </html>
