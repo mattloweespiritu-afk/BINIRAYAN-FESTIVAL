@@ -124,13 +124,13 @@ document.addEventListener('DOMContentLoaded', async () => {
           tag = '<span class="event-tag bg-charcoal/10 text-charcoal/80"><span aria-hidden="true">&#10003;</span> Done</span>';
         }
         return `
-          <li class="event-row ${event.done ? 'is-done' : ''} ${event.isNext ? 'is-next' : ''}" data-category="${escapeHtml(event.category)}">
+          <li class="event-row ${event.done ? 'is-done' : ''} ${event.isNext ? 'is-next' : ''} ${event.highlight ? 'is-highlight' : ''}" data-category="${escapeHtml(event.category)}">
             <p class="event-time">${escapeHtml(event.time)}</p>
             <div class="min-w-0">
               <div class="flex flex-wrap items-center gap-2">
                 ${tag}
                 ${event.highlight ? '<span class="event-tag bg-deepRed text-white"><span aria-hidden="true">&#9733;</span> Highlight</span>' : ''}
-                ${event.category ? `<span class="event-tag bg-sand text-brown">${escapeHtml(event.category)}</span>` : ''}
+                ${event.category ? `<span class="event-tag event-cat">${escapeHtml(event.category)}</span>` : ''}
               </div>
               <h4 class="font-serif text-xl md:text-2xl text-brown leading-snug mt-2">${escapeHtml(event.title)}</h4>
               <p class="text-sm text-charcoal/80 mt-1">${escapeHtml(event.venue)}</p>
@@ -138,13 +138,29 @@ document.addEventListener('DOMContentLoaded', async () => {
           </li>`;
       }).join('');
 
+      // Calendar tile: "Dec" + "2", and the full weekday ("Wednesday")
+      const first = day.events[0];
+      const [month, dayNum] = first.month_day.split(' ');
+      const weekday = first.long_date.split(',')[0];
+
       return `
-        <section class="event-day ${dayDone ? 'is-done' : ''} ${dayHighlight ? 'is-highlight' : ''}" data-date="${escapeHtml(day.date)}">
+        <section class="event-day ${dayDone ? 'is-done' : ''} ${dayHighlight ? 'is-highlight' : ''} ${isToday ? 'is-today' : ''}" data-date="${escapeHtml(day.date)}">
+          <div class="patadyong-band" aria-hidden="true"></div>
           <h3 class="event-day-header">
-            <span>${escapeHtml(day.label)}</span>
-            ${isToday ? '<span class="event-tag bg-gold text-charcoal">Today</span>' : ''}
-            ${dayHighlight ? '<span class="event-tag bg-deepRed text-white">Highlight day</span>' : ''}
-            ${dayDone ? '<span class="event-tag bg-white/20 text-white">Done</span>' : ''}
+            <span class="event-date-tile" aria-hidden="true">
+              <span class="event-date-month">${escapeHtml(month)}</span>
+              <span class="event-date-num">${escapeHtml(dayNum)}</span>
+            </span>
+            <span class="event-day-title">
+              <span class="sr-only">${escapeHtml(day.label)}</span>
+              <span aria-hidden="true">${escapeHtml(weekday)}</span>
+              <span class="event-day-count">${day.events.length} ${day.events.length === 1 ? 'event' : 'events'}</span>
+            </span>
+            <span class="event-day-tags">
+              ${isToday ? '<span class="event-tag bg-gold text-charcoal">Today</span>' : ''}
+              ${dayHighlight ? '<span class="event-tag bg-white text-deepRed"><span aria-hidden="true">&#9733;</span> Highlight day</span>' : ''}
+              ${dayDone ? '<span class="event-tag bg-white/20 text-white">Done</span>' : ''}
+            </span>
           </h3>
           <ul class="event-list">${rows}</ul>
         </section>`;

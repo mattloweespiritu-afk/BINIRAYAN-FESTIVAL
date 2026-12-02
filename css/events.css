@@ -9,61 +9,208 @@
     min-height: 16rem;
 }
 
-/* SCHEDULE grouped by day (js/events.js) */
+/* =========================================================
+   FESTIVAL SCHEDULE grouped by day (js/events.js)
+   Woven patadyong band on top of every day, a calendar tile,
+   a gold timeline with diamond markers, and one colour per
+   category (Opening gold, Culture orange, Pageant deep red,
+   Sports sea blue, Community brown, Closing red).
+========================================================= */
 
-/* One white card per day */
+/* One card per day */
 .event-day {
+    position: relative;
     background: #ffffff;
-    border: 1px solid rgba(212, 160, 23, 0.2);
+    border: 1px solid rgba(212, 160, 23, 0.25);
     border-radius: 1.5rem;
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.07);
+    box-shadow: 0 12px 30px rgba(107, 79, 58, 0.10);
     overflow: hidden;
 }
 
-/* Main festival days get a gold edge */
-.event-day.is-highlight {
-    border-color: #D4A017;
-    box-shadow: 0 0 0 1px #D4A017, 0 14px 30px rgba(140, 47, 27, 0.12);
-}
-
-/* A finished day: sand background, still readable */
-.event-day.is-done {
-    background: rgba(242, 227, 198, 0.45);
-    box-shadow: none;
-}
-
+/* Header: charcoal with a soft woven check */
 .event-day-header {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.6rem;
+    gap: 1rem;
     padding: 1rem 1.5rem;
-    background: #1F2937;
     color: #ffffff;
+    background:
+        repeating-linear-gradient(90deg, rgba(212, 160, 23, 0.10) 0 6px, transparent 6px 28px),
+        repeating-linear-gradient(0deg, rgba(242, 227, 198, 0.06) 0 6px, transparent 6px 28px),
+        #1F2937;
+}
+
+.event-day-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-left: auto;
+}
+
+/* Calendar tile: DEC / 2 */
+.event-date-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 3.75rem;
+    height: 3.9rem;
+    border-radius: 0.85rem;
+    background: #F2E3C6;
+    color: #8C2F1B;
+    border: 2px solid #D4A017;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+    flex-shrink: 0;
+}
+
+.event-date-month {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    line-height: 1;
+}
+
+.event-date-num {
     font-family: 'Cinzel', serif;
-    font-size: 1.25rem;
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.05;
+}
+
+.event-day-title {
+    display: flex;
+    flex-direction: column;
+    font-family: 'Cinzel', serif;
+    font-size: 1.4rem;
+    line-height: 1.15;
+}
+
+.event-day-count {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    color: rgba(242, 227, 198, 0.9);
+    margin-top: 0.2rem;
+}
+
+/* Main festival days: deep red to orange, gold edge */
+.event-day.is-highlight {
+    border: 2px solid #D4A017;
+    box-shadow: 0 16px 36px rgba(140, 47, 27, 0.18);
+}
+
+.event-day.is-highlight .event-day-header {
+    background:
+        repeating-linear-gradient(90deg, rgba(212, 160, 23, 0.16) 0 6px, transparent 6px 28px),
+        linear-gradient(120deg, #8C2F1B 0%, #A8431F 55%, #C25A1C 100%);
+}
+
+/* Today: a gold glow around the whole day */
+.event-day.is-today {
+    box-shadow: 0 0 0 3px #D4A017, 0 18px 40px rgba(212, 160, 23, 0.35);
+}
+
+/* A finished day: muted brown, still readable */
+.event-day.is-done {
+    background: rgba(242, 227, 198, 0.5);
+    box-shadow: none;
+    border-color: rgba(107, 79, 58, 0.25);
 }
 
 .event-day.is-done .event-day-header {
     background: #6B4F3A;
 }
 
-/* One row per event: time on the left, details on the right */
+.event-day.is-done .event-date-tile {
+    background: rgba(242, 227, 198, 0.85);
+    border-color: rgba(212, 160, 23, 0.5);
+    color: #6B4F3A;
+}
+
+/* ---------- One event: time on a gold timeline, details on the right ---------- */
 .event-row {
+    --cat: #D4A017;                    /* category colour (set below) */
+    position: relative;
     display: grid;
     grid-template-columns: 6.5rem minmax(0, 1fr);
     gap: 1rem;
-    padding: 1.1rem 1.5rem;
-    border-top: 1px solid rgba(212, 160, 23, 0.18);
+    padding: 1.15rem 1.5rem 1.15rem 1.75rem;
+    border-top: 1px dashed rgba(212, 160, 23, 0.35);
+    box-shadow: inset 5px 0 0 var(--cat);   /* coloured edge on the left */
 }
 
 .event-row:first-child {
     border-top: 0;
 }
 
+/* The gold timeline line beside the times ... */
+.event-row::before {
+    content: '';
+    position: absolute;
+    left: 8.6rem;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, rgba(212, 160, 23, 0.6), rgba(212, 160, 23, 0.2));
+}
+
+/* ... and a woven diamond marker at each event */
+.event-row::after {
+    content: '';
+    position: absolute;
+    left: calc(8.6rem - 6px);
+    top: 1.45rem;
+    width: 14px;
+    height: 14px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M7 0L14 7L7 14L0 7Z' fill='%23D4A017'/%3E%3Cpath d='M7 3.5L10.5 7L7 10.5L3.5 7Z' fill='%238C2F1B'/%3E%3C/svg%3E") center / 14px 14px no-repeat;
+}
+
+.event-row > div {
+    padding-left: 1.25rem;            /* room for the timeline */
+}
+
+/* Category colours */
+.event-row[data-category="Opening"]   { --cat: #D4A017; }
+.event-row[data-category="Culture"]   { --cat: #D96C1F; }
+.event-row[data-category="Pageant"]   { --cat: #8C2F1B; }
+.event-row[data-category="Sports"]    { --cat: #1E5A7A; }
+.event-row[data-category="Community"] { --cat: #6B4F3A; }
+.event-row[data-category="Closing"]   { --cat: #A8431F; }
+
+.event-cat {
+    background: var(--cat);
+    color: #ffffff;
+}
+
+.event-row[data-category="Opening"] .event-cat {
+    color: #1F2937;                   /* dark text on gold */
+}
+
+/* Highlight events: warm gold wash */
+.event-row.is-highlight {
+    background: linear-gradient(90deg, rgba(212, 160, 23, 0.16), rgba(242, 227, 198, 0.25) 60%, #ffffff);
+}
+
+/* Up next: brighter gold, pulsing marker */
 .event-row.is-next {
-    background: rgba(212, 160, 23, 0.12);
-    box-shadow: inset 4px 0 0 #D4A017;
+    background: linear-gradient(90deg, rgba(212, 160, 23, 0.28), rgba(242, 227, 198, 0.35) 70%, #ffffff);
+}
+
+.event-row.is-next::after {
+    animation: marker-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes marker-pulse {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.35); }
+}
+
+.event-row.is-done {
+    box-shadow: inset 5px 0 0 rgba(107, 79, 58, 0.35);
+    background: transparent;
 }
 
 .event-row.is-done h4,
@@ -71,11 +218,17 @@
     color: rgba(107, 79, 58, 0.85);
 }
 
+.event-row.is-done::after {
+    filter: grayscale(1);
+    opacity: 0.6;
+}
+
 .event-time {
+    font-family: 'Poppins', sans-serif;
     font-weight: 700;
     color: #8C2F1B;
     font-size: 0.95rem;
-    padding-top: 0.15rem;
+    padding-top: 0.2rem;
 }
 
 /* Small labels: Up next, Done, Highlight, category */
@@ -92,20 +245,39 @@
     text-transform: uppercase;
 }
 
-/* Category filter buttons */
+/* Category filter buttons: pills with a coloured dot */
 .event-filter {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
     padding: 0.55rem 1.2rem;
     border-radius: 999px;
     background: #ffffff;
     color: #6B4F3A;
-    border: 1px solid rgba(212, 160, 23, 0.3);
+    border: 1px solid rgba(212, 160, 23, 0.35);
     font-size: 0.875rem;
     font-weight: 600;
-    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    box-shadow: 0 4px 10px rgba(107, 79, 58, 0.08);
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
+
+.event-filter::before {
+    content: '';
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 999px;
+    background: var(--cat, #D4A017);
+}
+
+.event-filter[data-category="Culture"]   { --cat: #D96C1F; }
+.event-filter[data-category="Pageant"]   { --cat: #8C2F1B; }
+.event-filter[data-category="Sports"]    { --cat: #1E5A7A; }
+.event-filter[data-category="Community"] { --cat: #6B4F3A; }
+.event-filter[data-category="Closing"]   { --cat: #A8431F; }
 
 .event-filter:hover {
     border-color: #D4A017;
+    transform: translateY(-1px);
 }
 
 .event-filter.is-active {
@@ -114,21 +286,53 @@
     color: #ffffff;
 }
 
+.event-filter.is-active::before {
+    background: #D4A017;
+}
+
 .event-filter:focus-visible {
     outline: 3px solid #D4A017;
     outline-offset: 3px;
 }
 
-/* Phones: the time goes above the title */
+/* Phones: time above the title, timeline on the far left */
 @media (max-width: 639px) {
     .event-row {
         grid-template-columns: 1fr;
         gap: 0.35rem;
-        padding: 1rem 1.15rem;
+        padding: 1rem 1.15rem 1rem 2.6rem;
+    }
+
+    .event-row::before {
+        left: 1.4rem;
+    }
+
+    .event-row::after {
+        left: calc(1.4rem - 6px);
+        top: 1.15rem;
+    }
+
+    .event-row > div {
+        padding-left: 0;
     }
 
     .event-day-header {
         padding: 0.9rem 1.15rem;
-        font-size: 1.1rem;
+        gap: 0.75rem;
+    }
+
+    .event-day-title {
+        font-size: 1.2rem;
+    }
+
+    .event-day-tags {
+        margin-left: 0;
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .event-row.is-next::after {
+        animation: none;
     }
 }
