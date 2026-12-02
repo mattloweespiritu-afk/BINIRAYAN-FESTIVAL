@@ -147,6 +147,6 @@
     </script>
 
     <!-- 3. Confetti when a success message is shown -->
-    <script src="../../js/festive.js?v=36"></script>
+    <script src="../../js/festive.js?v=37"></script>
 </body>
 </html>
