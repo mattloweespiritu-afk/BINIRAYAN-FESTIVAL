@@ -54,16 +54,21 @@ with open(page, 'w', encoding='utf-8', newline='') as f:
     f.write(html)
 
 # 3. Database for the host: tables + data, without CREATE DATABASE / USE
-dump = subprocess.run(
+#    (skipped when XAMPP's MySQL is not running; the website files are still ready)
+result = subprocess.run(
     [r'C:\xampp\mysql\bin\mysqldump.exe', '-uroot', '--add-drop-table', 'binirayan_db'],
-    capture_output=True, text=True, encoding='utf-8', check=True,
-).stdout
-dump += (
-    "\n-- Online host: the homepage video is played from the Vercel copy\n"
-    f"UPDATE videos SET file = '{HERO_ONLINE}' WHERE file = '{HERO}';\n"
+    capture_output=True, text=True, encoding='utf-8',
 )
-with open(os.path.join(OUT, 'hosting_import.sql'), 'w', encoding='utf-8', newline='') as f:
-    f.write(dump)
+if result.returncode == 0:
+    dump = result.stdout + (
+        "\n-- Online host: the homepage video is played from the Vercel copy\n"
+        f"UPDATE videos SET file = '{HERO_ONLINE}' WHERE file = '{HERO}';\n"
+    )
+    with open(os.path.join(OUT, 'hosting_import.sql'), 'w', encoding='utf-8', newline='') as f:
+        f.write(dump)
+    print('deploy/hosting_import.sql ready')
+else:
+    print('MySQL is not running: hosting_import.sql was NOT made (website files are ready)')
 
 # 4. Report: biggest files (each must be 10 MB or smaller)
 biggest = []
@@ -74,6 +79,5 @@ for d, _, names in os.walk(HTDOCS):
 biggest.sort(reverse=True)
 count = len(biggest)
 print(f'deploy/htdocs: {count} files, biggest: {biggest[0][1]} ({biggest[0][0] / 1048576:.1f} MB)')
-print('deploy/hosting_import.sql ready')
 too_big = [p for s, p in biggest if s > 10 * 1048576]
 print('Files over 10 MB:', too_big or 'none')
