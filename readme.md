@@ -93,7 +93,7 @@ Database settings (host, name, user, password) are at the top of `includes/db.ph
 - **Remove an admin:** on My profile, every other admin has a **Remove** button (asks first). You can't remove yourself, so there is always one admin left. A removed admin is signed out on their next click.
 - **Events:** start time is optional ("Time TBA"), each event has a **category** (Opening, Culture, Pageant, Sports, Community, Closing) and can be marked as a **highlight** (★, shown on the homepage). The *Up next*, *Done* and *Today* labels and the homepage countdown are **not stored**: JavaScript works them out from each event's date and time in Philippine time (Asia/Manila), so they change by themselves every day.
 - **Forgot password:** the **"Forgot password?"** link under the password field (`php/admin/forgot_password.php`). Enter your username, the **admin code** and a new password. XAMPP can't send e-mails, so the admin code takes the place of a reset e-mail.
-- **Admin code:** `BINIRAYAN-2026`, set as `ADMIN_CODE` at the top of `includes/functions.php`. Only festival staff should know it. It stops a random visitor from making themselves an admin or changing someone's password.
+- **Admin code:** on XAMPP it is `BINIRAYAN-2026` (the default at the top of `includes/functions.php`). The **online site uses a different, secret code** set in `includes/config.local.php`, which never goes to GitHub. Only festival staff should know it. It stops a random visitor from making themselves an admin or changing someone's password.
 
 ## Security
 

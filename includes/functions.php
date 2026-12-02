@@ -24,8 +24,13 @@ const SESSION_TIMEOUT_MINUTES = 30;  // admin is logged out after this long with
 
 // The ADMIN CODE: a secret only the festival staff know.
 // It is needed to SIGN UP a new admin and to RESET a forgotten password,
-// so a random visitor cannot do either. Change it before using the site for real.
-const ADMIN_CODE = 'BINIRAYAN-2026';
+// so a random visitor cannot do either.
+// SECURITY: the ONLINE site sets its own secret code in includes/config.local.php
+// (never uploaded to GitHub). The code below is only the XAMPP default.
+if (is_file(__DIR__ . '/config.local.php')) {
+    require_once __DIR__ . '/config.local.php';
+}
+defined('ADMIN_CODE') || define('ADMIN_CODE', 'BINIRAYAN-2026');
 
 // Absolute path of the website folder (C:\xampp\htdocs\binirayan).
 // Used so file paths work no matter which page includes this file.

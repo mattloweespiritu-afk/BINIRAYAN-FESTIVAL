@@ -15,7 +15,7 @@
 //  XAMPP: there is no config.local.php, so the defaults below are used.
 // ==================================================================
 if (is_file(__DIR__ . '/config.local.php')) {
-    require __DIR__ . '/config.local.php';
+    require_once __DIR__ . '/config.local.php';
 }
 defined('DB_HOST') || define('DB_HOST', 'localhost');
 defined('DB_NAME') || define('DB_NAME', 'binirayan_db');

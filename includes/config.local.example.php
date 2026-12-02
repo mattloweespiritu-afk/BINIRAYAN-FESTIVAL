@@ -14,6 +14,10 @@ define('DB_NAME', 'if0_XXXXXXXX_binirayan');    // MySQL Database Name
 define('DB_USER', 'if0_XXXXXXXX');              // MySQL Username
 define('DB_PASS', 'your-hosting-password');     // MySQL Password (keep it private)
 
+// The secret admin code for this site (sign-up and "Forgot password").
+// Use a long random code; the XAMPP default in functions.php is public on GitHub.
+define('ADMIN_CODE', 'make-up-a-long-secret-code');
+
 // Optional: let the website email admin replies itself, as "Binirayan Festival".
 // MAIL_APP_PASSWORD is a Gmail App Password (myaccount.google.com/apppasswords),
 // NOT the Gmail password. Leave these out to reply through Gmail in the browser.
