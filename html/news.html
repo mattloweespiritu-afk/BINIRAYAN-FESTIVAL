@@ -11,9 +11,9 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="../js/tailwind-config.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="../css/style.css?v=32" />
-    <link rel="stylesheet" href="../css/festive.css?v=32" />
-    <link rel="stylesheet" href="../css/news.css?v=32" />
+    <link rel="stylesheet" href="../css/style.css?v=34" />
+    <link rel="stylesheet" href="../css/festive.css?v=34" />
+    <link rel="stylesheet" href="../css/news.css?v=34" />
 </head>
 <body class="bg-sand text-charcoal font-sans overflow-x-hidden">
 
@@ -155,36 +155,16 @@
                 <div class="bg-white rounded-[1.75rem] overflow-hidden shadow-2xl border border-gold/15">
                     <div class="px-6 md:px-10 pt-8 md:pt-10 text-center">
                         <span class="text-deepRed font-bold uppercase tracking-[0.24em] text-xs">Today at a Glance</span>
-                        <h2 class="festive-heading font-serif text-3xl md:text-5xl text-brown mt-3 mb-4">Key moments to watch</h2>
-                        <p class="text-charcoal/75 max-w-2xl mx-auto text-sm md:text-base leading-relaxed">
-                            A simple overview of the major festival activity periods across the day.
+                        <h2 class="festive-heading font-serif text-3xl md:text-5xl text-brown mt-3 mb-4">What's on today</h2>
+                        <p id="today-label" class="text-charcoal/75 max-w-2xl mx-auto text-sm md:text-base leading-relaxed">
+                            The festival events happening today, from the official schedule.
                         </p>
                     </div>
 
-                    <div class="grid md:grid-cols-3 gap-0 p-6 md:p-10">
-                        <article class="bg-sand/40 border border-gold/15 rounded-2xl p-6 md:p-7 md:mr-3 mb-4 md:mb-0">
-                            <p class="text-deepRed text-[11px] uppercase tracking-[0.2em] font-bold">8:00 AM</p>
-                            <h3 class="font-serif text-2xl text-brown mt-3">Ground and exhibit preparation</h3>
-                            <p class="text-charcoal/75 text-sm leading-relaxed mt-3">
-                                Freedom Park and surrounding public areas prepare for visitor activity, exhibits, and day-long movement.
-                            </p>
-                        </article>
-
-                        <article class="bg-sand/40 border border-gold/15 rounded-2xl p-6 md:p-7 md:mx-1.5 mb-4 md:mb-0">
-                            <p class="text-deepRed text-[11px] uppercase tracking-[0.2em] font-bold">1:00 PM</p>
-                            <h3 class="font-serif text-2xl text-brown mt-3">Cultural and community activity blocks</h3>
-                            <p class="text-charcoal/75 text-sm leading-relaxed mt-3">
-                                Schools, local groups, screenings, and festival-related public programs continue through the afternoon.
-                            </p>
-                        </article>
-
-                        <article class="bg-sand/40 border border-gold/15 rounded-2xl p-6 md:p-7 md:ml-3">
-                            <p class="text-deepRed text-[11px] uppercase tracking-[0.2em] font-bold">6:00 PM</p>
-                            <h3 class="font-serif text-2xl text-brown mt-3">Main showcase and audience peak</h3>
-                            <p class="text-charcoal/75 text-sm leading-relaxed mt-3">
-                                Evening programs and high-traffic festival segments draw the largest audience during the day’s peak period.
-                            </p>
-                        </article>
+                    <!-- Filled by js/news.js from the real schedule (php/events.php):
+                         today's events, or the next festival day when nothing is on today -->
+                    <div id="today-events" class="p-6 md:p-10" aria-live="polite">
+                        <p class="data-loading">Loading&hellip;</p>
                     </div>
                 </div>
             </div>
@@ -272,8 +252,8 @@
         </div>
     </footer>
 
-    <script src="../js/script.js?v=32"></script>
-    <script src="../js/festive.js?v=32"></script>
-    <script src="../js/news.js?v=32"></script>
+    <script src="../js/script.js?v=34"></script>
+    <script src="../js/festive.js?v=34"></script>
+    <script src="../js/news.js?v=34"></script>
 </body>
 </html>

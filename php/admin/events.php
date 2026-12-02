@@ -7,6 +7,9 @@
  *   GET  events.php?edit=ID   -> load an event into the form
  *   POST action=save          -> CREATE (id=0) or UPDATE (id>0)
  *   POST action=delete        -> DELETE
+ * The start time is optional (empty = "Time TBA" on the website).
+ * Category = the filter buttons on the Events page.
+ * Highlight = a main festival day (badge on the Events page, card on the homepage).
  */
 
 require_once __DIR__ . '/includes/auth.php';
@@ -21,6 +24,8 @@ $form = [
     'event_date'  => '',
     'event_time'  => '',
     'venue'       => '',
+    'category'    => '',
+    'is_highlight' => 0,
 ];
 
 // =====================================================================
@@ -47,6 +52,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $form['event_date']  = trim($_POST['event_date'] ?? '');
         $form['event_time']  = trim($_POST['event_time'] ?? '');
         $form['venue']       = trim($_POST['venue'] ?? '');
+        $form['category']    = $_POST['category'] ?? '';
+        $form['is_highlight'] = isset($_POST['is_highlight']) ? 1 : 0;
 
         // Server-side validation
         if ($form['title'] === '') {
@@ -60,8 +67,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!is_valid_date($form['event_date'])) {
             $errors[] = 'Enter a valid event date.';
         }
-        if (!is_valid_time($form['event_time'])) {
-            $errors[] = 'Enter a valid start time.';
+        // The time may be empty (Time TBA); if it is filled in, it must be valid
+        if ($form['event_time'] !== '' && !is_valid_time($form['event_time'])) {
+            $errors[] = 'Enter a valid start time, or leave it empty for "Time TBA".';
+        }
+        // Only the allowed categories (whitelist); empty = no category
+        if ($form['category'] !== '' && !in_array($form['category'], EVENT_CATEGORIES, true)) {
+            $errors[] = 'Choose a category from the list.';
         }
         if ($form['venue'] === '') {
             $errors[] = 'Venue is required.';
@@ -70,14 +82,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         if (!$errors) {
-            $values = [$form['title'], $form['description'], $form['event_date'], $form['event_time'], $form['venue']];
+            $values = [
+                $form['title'], $form['description'], $form['event_date'],
+                $form['event_time'] === '' ? null : $form['event_time'],   // NULL = Time TBA
+                $form['venue'],
+                $form['category'] === '' ? null : $form['category'],
+                $form['is_highlight'],
+            ];
 
             if ($id > 0) {
                 // UPDATE
                 $values[] = $id;
                 db_query(
                     $pdo,
-                    'UPDATE events SET title = ?, description = ?, event_date = ?, event_time = ?, venue = ? WHERE id = ?',
+                    'UPDATE events SET title = ?, description = ?, event_date = ?, event_time = ?, venue = ?, category = ?, is_highlight = ? WHERE id = ?',
                     $values
                 );
                 set_flash('success', 'Event updated.');
@@ -85,7 +103,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 // CREATE
                 db_query(
                     $pdo,
-                    'INSERT INTO events (title, description, event_date, event_time, venue) VALUES (?, ?, ?, ?, ?)',
+                    'INSERT INTO events (title, description, event_date, event_time, venue, category, is_highlight) VALUES (?, ?, ?, ?, ?, ?, ?)',
                     $values
                 );
                 set_flash('success', 'Event added.');
@@ -101,7 +119,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 if (!$errors && isset($_GET['edit'])) {
     $row = db_query(
         $pdo,
-        'SELECT id, title, description, event_date, event_time, venue FROM events WHERE id = ?',
+        'SELECT id, title, description, event_date, event_time, venue, category, is_highlight FROM events WHERE id = ?',
         [(int) $_GET['edit']]
     )->fetch();
 
@@ -109,7 +127,8 @@ if (!$errors && isset($_GET['edit'])) {
         set_flash('error', 'That event no longer exists.');
         redirect('events.php');
     }
-    $row['event_time'] = substr($row['event_time'], 0, 5); // "17:00:00" -> "17:00" for <input type="time">
+    $row['event_time'] = substr($row['event_time'] ?? '', 0, 5); // "17:00:00" -> "17:00" for <input type="time"> ('' = TBA)
+    $row['category']   = $row['category'] ?? '';
     $form = $row;
 }
 $isEditing = (int) $form['id'] > 0;
@@ -117,7 +136,7 @@ $isEditing = (int) $form['id'] > 0;
 // =====================================================================
 //  READ: every event in date order (earliest first)
 // =====================================================================
-$allEvents = db_query($pdo, 'SELECT id, title, event_date, event_time, venue FROM events ORDER BY event_date ASC, event_time ASC')->fetchAll();
+$allEvents = db_query($pdo, 'SELECT id, title, event_date, event_time, venue, category, is_highlight FROM events ORDER BY event_date ASC, event_time IS NULL ASC, event_time ASC, id ASC')->fetchAll();
 $today     = date('Y-m-d');
 
 $pageTitle = 'Events';
@@ -162,10 +181,27 @@ $labelClass = 'block text-xs font-bold uppercase tracking-[0.14em] mb-2 text-bro
                            value="<?= e($form['event_date']) ?>" class="<?= $inputClass ?>">
                 </div>
                 <div>
-                    <label for="event_time" class="<?= $labelClass ?>">Start time</label>
-                    <input id="event_time" name="event_time" type="time" required
-                           value="<?= e($form['event_time']) ?>" class="<?= $inputClass ?>">
+                    <label for="event_time" class="<?= $labelClass ?>">Start time (optional)</label>
+                    <input id="event_time" name="event_time" type="time"
+                           value="<?= e($form['event_time']) ?>" class="<?= $inputClass ?>" aria-describedby="time-hint">
+                    <p id="time-hint" class="text-xs text-charcoal/75 mt-1.5">Leave empty to show &ldquo;Time TBA&rdquo;.</p>
                 </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4 items-end">
+                <div>
+                    <label for="category" class="<?= $labelClass ?>">Category</label>
+                    <select id="category" name="category" class="<?= $inputClass ?>">
+                        <option value="">(none)</option>
+                        <?php foreach (EVENT_CATEGORIES as $cat): ?>
+                            <option value="<?= e($cat) ?>" <?= $form['category'] === $cat ? 'selected' : '' ?>><?= e($cat) ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
+                <label class="flex items-center gap-3 rounded-xl border border-gold/20 bg-sand/30 px-4 py-3 cursor-pointer">
+                    <input type="checkbox" name="is_highlight" value="1" <?= $form['is_highlight'] ? 'checked' : '' ?> class="w-5 h-5 accent-deepRed">
+                    <span class="text-sm text-charcoal"><strong>Highlight</strong> (main festival event)</span>
+                </label>
             </div>
 
             <div>
@@ -217,7 +253,17 @@ $labelClass = 'block text-xs font-bold uppercase tracking-[0.14em] mb-2 text-bro
                                     </span>
                                 <?php endif; ?>
                             </p>
-                            <p class="text-sm <?= $isPast ? 'text-charcoal/70' : 'text-charcoal/70' ?>"><?= e(format_time($event['event_time'])) ?>, <?= e($event['venue']) ?></p>
+                            <p class="text-sm text-charcoal/75"><?= e(format_time($event['event_time'])) ?>, <?= e($event['venue']) ?></p>
+                            <?php if ($event['category'] || $event['is_highlight']): ?>
+                                <p class="mt-1 flex flex-wrap gap-1.5">
+                                    <?php if ($event['is_highlight']): ?>
+                                        <span class="text-xs font-bold rounded-full bg-gold text-charcoal px-2 py-0.5">&#9733; Highlight</span>
+                                    <?php endif; ?>
+                                    <?php if ($event['category']): ?>
+                                        <span class="text-xs font-semibold rounded-full bg-sand text-brown px-2 py-0.5"><?= e($event['category']) ?></span>
+                                    <?php endif; ?>
+                                </p>
+                            <?php endif; ?>
                         </div>
 
                         <div class="flex items-center gap-2 shrink-0">

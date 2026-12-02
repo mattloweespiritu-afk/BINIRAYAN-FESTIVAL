@@ -2,54 +2,52 @@
 /**
  * php/events.php — data for the Events page (html/events.html)
  * ------------------------------------------------------------------
- * READ: the festival schedule, sent as JSON.
- *   - Upcoming events first (soonest at the top), past events after them.
- *   - "featured" = the soonest upcoming event (or null).
- *   - "day" = Day 1, Day 2... counted from the earliest event date.
- * Dates are worked out here on the server, so every visitor sees the
- * same result no matter what their computer clock says.
+ * READ: the whole festival schedule in date order, sent as JSON.
+ * The admin manages it in php/admin/events.php.
+ *
+ * Each event has its date and start time in ISO format with the
+ * Philippine time zone (start_iso is null when the time is "TBA").
+ * js/events.js uses them in the visitor's browser to show "Up next",
+ * gray out finished events ("Done") and group the events by day.
+ * Working this out in the browser keeps it correct every day, also on
+ * the online preview (Vercel), which uses a saved copy of this data.
+ *
+ * Example reply:
+ *   { "categories": ["Opening", "Culture", ...],
+ *     "events": [ { "title": "...", "date_iso": "2026-12-15",
+ *                   "start_iso": "2026-12-15T14:00:00+08:00", "time": "2:00 PM",
+ *                   "category": "Opening", "highlight": true, ... } ] }
  */
 
 require_once __DIR__ . '/../includes/db.php';
 require_once __DIR__ . '/../includes/functions.php';
 
-$today = date('Y-m-d');
-
-// (event_date < today) is 0 for upcoming and 1 for past events,
-// so sorting by it ASC puts upcoming events first.
+// Date order; on the same day, events with a time first, "Time TBA" last
 $rows = db_query(
     $pdo,
-    'SELECT title, description, event_date, event_time, venue FROM events
-     ORDER BY (event_date < ?) ASC, event_date ASC, event_time ASC',
-    [$today]
+    'SELECT title, description, event_date, event_time, venue, category, is_highlight FROM events
+     ORDER BY event_date ASC, event_time IS NULL ASC, event_time ASC, id ASC'
 )->fetchAll();
 
-// The earliest event date is "Day 1" of the festival
-$firstDate = $rows ? min(array_column($rows, 'event_date')) : null;
-
-$events   = [];
-$featured = null;
-
+$events = [];
 foreach ($rows as $row) {
-    $event = [
+    $events[] = [
         'title'       => $row['title'],
         'description' => $row['description'],
         'venue'       => $row['venue'],
-        'date'        => format_date($row['event_date']),           // Dec 20, 2026
-        'month_day'   => format_date($row['event_date'], 'M j'),    // Dec 20
-        'weekday'     => format_date($row['event_date'], 'l'),      // Sunday
-        'long_date'   => format_date($row['event_date'], 'l, F j'), // Sunday, December 20
-        'time'        => format_time($row['event_time']),           // 7:00 AM
-        'day'         => (new DateTime($firstDate))->diff(new DateTime($row['event_date']))->days + 1,
-        'is_past'     => $row['event_date'] < $today,
+        'category'    => $row['category'] ?? '',
+        'highlight'   => (bool) $row['is_highlight'],
+        'date_iso'    => $row['event_date'],                                      // 2026-12-15
+        'start_iso'   => event_start_iso($row['event_date'], $row['event_time']), // or null (TBA)
+        'month_day'   => format_date($row['event_date'], 'M j'),                  // Dec 15
+        'weekday'     => format_date($row['event_date'], 'D'),                    // Tue
+        'long_date'   => format_date($row['event_date'], 'l, F j'),               // Tuesday, December 15
+        'time'        => format_time($row['event_time']),                         // 2:00 PM / Time TBA
     ];
-
-    // The first upcoming event becomes the featured one
-    if ($featured === null && !$event['is_past']) {
-        $featured = $event;
-    }
-
-    $events[] = $event;
 }
 
-send_json(['featured' => $featured, 'events' => $events]);
+// Categories in the admin's order, only the ones that are used
+$used       = array_unique(array_column($events, 'category'));
+$categories = array_values(array_filter(EVENT_CATEGORIES, fn ($c) => in_array($c, $used, true)));
+
+send_json(['categories' => $categories, 'events' => $events]);

@@ -9,19 +9,126 @@
     min-height: 16rem;
 }
 
-/* Schedule cards (js/events.js)
-   .is-next = the next event: gold outline so it stands out
-   .is-past = finished: sand background so it looks "done" but stays readable */
-.event-card.is-next {
-    border-color: #D4A017;
-    box-shadow: 0 0 0 2px #D4A017, 0 18px 36px rgba(140, 47, 27, 0.15);
+/* SCHEDULE grouped by day (js/events.js) */
+
+/* One white card per day */
+.event-day {
+    background: #ffffff;
+    border: 1px solid rgba(212, 160, 23, 0.2);
+    border-radius: 1.5rem;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.07);
+    overflow: hidden;
 }
 
-.event-card.is-past {
+/* Main festival days get a gold edge */
+.event-day.is-highlight {
+    border-color: #D4A017;
+    box-shadow: 0 0 0 1px #D4A017, 0 14px 30px rgba(140, 47, 27, 0.12);
+}
+
+/* A finished day: sand background, still readable */
+.event-day.is-done {
     background: rgba(242, 227, 198, 0.45);
     box-shadow: none;
 }
 
-.event-card.is-past h4 {
+.event-day-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 1rem 1.5rem;
+    background: #1F2937;
+    color: #ffffff;
+    font-family: 'Cinzel', serif;
+    font-size: 1.25rem;
+}
+
+.event-day.is-done .event-day-header {
+    background: #6B4F3A;
+}
+
+/* One row per event: time on the left, details on the right */
+.event-row {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: 1rem;
+    padding: 1.1rem 1.5rem;
+    border-top: 1px solid rgba(212, 160, 23, 0.18);
+}
+
+.event-row:first-child {
+    border-top: 0;
+}
+
+.event-row.is-next {
+    background: rgba(212, 160, 23, 0.12);
+    box-shadow: inset 4px 0 0 #D4A017;
+}
+
+.event-row.is-done h4,
+.event-row.is-done .event-time {
     color: rgba(107, 79, 58, 0.85);
+}
+
+.event-time {
+    font-weight: 700;
+    color: #8C2F1B;
+    font-size: 0.95rem;
+    padding-top: 0.15rem;
+}
+
+/* Small labels: Up next, Done, Highlight, category */
+.event-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    border-radius: 999px;
+    padding: 0.2rem 0.65rem;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+/* Category filter buttons */
+.event-filter {
+    padding: 0.55rem 1.2rem;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #6B4F3A;
+    border: 1px solid rgba(212, 160, 23, 0.3);
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.event-filter:hover {
+    border-color: #D4A017;
+}
+
+.event-filter.is-active {
+    background: #8C2F1B;
+    border-color: #8C2F1B;
+    color: #ffffff;
+}
+
+.event-filter:focus-visible {
+    outline: 3px solid #D4A017;
+    outline-offset: 3px;
+}
+
+/* Phones: the time goes above the title */
+@media (max-width: 639px) {
+    .event-row {
+        grid-template-columns: 1fr;
+        gap: 0.35rem;
+        padding: 1rem 1.15rem;
+    }
+
+    .event-day-header {
+        padding: 0.9rem 1.15rem;
+        font-size: 1.1rem;
+    }
 }

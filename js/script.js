@@ -255,11 +255,13 @@ function initHeroAudio() {
   startHeroMediaFromBeginning();
 }
 
-function startCountdown(festival) {
-  // Body guide: runs the home-page Festival Countdown cards.
-  // "festival" comes from php/index.php (the first upcoming event in the
-  // events table), so it always matches the Events page and the admin dashboard:
-  //   { state: 'upcoming' | 'ongoing' | 'over', start: '2026-12-20T08:00:00+08:00', year: '2026' }
+function startCountdown(schedule) {
+  // Home page Festival Countdown. "schedule" = every event from php/index.php
+  // (date order, start_iso in Philippine time, null = Time TBA). Worked out here,
+  // so it is right at the visitor's moment (also on the Vercel copy):
+  //   before the festival -> counts down to the first event
+  //   during the festival -> "happening now! Next up: ..." and counts down to it
+  //   after the last event -> thank-you line
   const box = document.getElementById('countdown');
   if (!box) return;
 
@@ -269,42 +271,56 @@ function startCountdown(festival) {
   const seconds = document.getElementById('seconds');
   const message = document.getElementById('countdown-message');
 
-  // Every event has passed: hide the numbers, show a thank-you line
-  if (festival.state === 'over') {
+  if (!schedule || !schedule.length) {
     box.classList.add('hidden');
-    message.textContent = 'This year\'s festival has ended. Thank you for celebrating with us!';
+    message.textContent = 'The festival schedule will be announced soon.';
     return;
   }
 
-  const showAllZero = () => {
-    days.textContent = hours.textContent = minutes.textContent = seconds.textContent = '00';
-    message.textContent = 'The festival is happening now!';
-  };
+  // When an event starts ("Time TBA" events: the start of their day)
+  const startOf = event => new Date(event.start_iso || event.date_iso + 'T00:00:00+08:00').getTime();
+  const now = Date.now();
+  const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Manila' });
+  const year = schedule[0].date_iso.slice(0, 4);
 
-  if (festival.state === 'ongoing') {
-    showAllZero();
+  // The next event that hasn't started ("Time TBA" events count until their day is over)
+  const next = schedule.find(event => event.start_iso ? startOf(event) >= now : event.date_iso >= today);
+
+  if (!next) {
+    box.classList.add('hidden');
+    message.textContent = "This year's festival has ended. Thank you for celebrating with us!";
     return;
   }
 
-  const target = new Date(festival.start).getTime();
-  message.textContent = `Countdown to Binirayan Festival ${festival.year}`;
+  const started = startOf(schedule[0]) <= now;
+  message.textContent = started
+    ? `The festival is happening now! Next up: ${next.title}, ${next.month_day}, ${next.time}`
+    : `Countdown to Binirayan Festival ${year}`;
+
+  const set = (el, value) => { el.textContent = String(value).padStart(2, '0'); };
+
+  // A "Time TBA" event today: nothing exact to count down to
+  if (!next.start_iso && next.date_iso <= today) {
+    set(days, 0); set(hours, 0); set(minutes, 0); set(seconds, 0);
+    return;
+  }
+
+  const target = startOf(next);
+  const day = 1000 * 60 * 60 * 24;
+  const hour = 1000 * 60 * 60;
+  const minute = 1000 * 60;
 
   const updateCountdown = () => {
     const gap = target - Date.now();
-    const day = 1000 * 60 * 60 * 24;
-    const hour = 1000 * 60 * 60;
-    const minute = 1000 * 60;
-
-    if (gap <= 0) {
-      showAllZero();
+    if (gap <= 0) {                      // it just started: move on to the next event
       clearInterval(timer);
+      startCountdown(schedule);
       return;
     }
-
-    days.textContent = String(Math.floor(gap / day)).padStart(2, '0');
-    hours.textContent = String(Math.floor((gap % day) / hour)).padStart(2, '0');
-    minutes.textContent = String(Math.floor((gap % hour) / minute)).padStart(2, '0');
-    seconds.textContent = String(Math.floor((gap % minute) / 1000)).padStart(2, '0');
+    set(days, Math.floor(gap / day));
+    set(hours, Math.floor((gap % day) / hour));
+    set(minutes, Math.floor((gap % hour) / minute));
+    set(seconds, Math.floor((gap % minute) / 1000));
   };
 
   const timer = setInterval(updateCountdown, 1000);

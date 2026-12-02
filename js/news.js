@@ -6,6 +6,38 @@
      - "Update Board"    = all the other posts
    All text is escaped with escapeHtml() (in js/script.js).
 ========================================================= */
+// "Today at a Glance": today's events from the real schedule (php/events.php).
+// When nothing is on today, it shows the next festival day instead.
+async function showToday() {
+  const box = document.getElementById('today-events');
+  if (!box) return;
+  try {
+    const { events } = await loadData('../php/events.php');
+    const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Manila' });
+    let list = events.filter(event => event.date_iso === today);
+    const label = document.getElementById('today-label');
+
+    if (!list.length) {
+      const nextDay = events.find(event => event.date_iso > today);
+      if (!nextDay) {
+        box.innerHTML = '<p class="text-center text-charcoal/75">No more festival events this year. Thank you for celebrating with us!</p>';
+        return;
+      }
+      list = events.filter(event => event.date_iso === nextDay.date_iso);
+      if (label) label.textContent = `Nothing is scheduled today. Next festival day: ${nextDay.weekday}, ${nextDay.month_day}.`;
+    }
+
+    box.innerHTML = '<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">' + list.map(event => `
+      <article class="bg-sand/40 border border-gold/15 rounded-2xl p-6">
+        <p class="text-deepRed text-[11px] uppercase tracking-[0.2em] font-bold">${escapeHtml(event.month_day)} &middot; ${escapeHtml(event.time)}</p>
+        <h3 class="font-serif text-2xl text-brown mt-3">${escapeHtml(event.title)}</h3>
+        <p class="text-charcoal/75 text-sm leading-relaxed mt-3">${escapeHtml(event.venue)}</p>
+      </article>`).join('') + '</div>';
+  } catch (error) {
+    box.innerHTML = '<p class="text-center text-charcoal/75">See the Events page for the festival schedule.</p>';
+  }
+}
+
 document.addEventListener('DOMContentLoaded', async () => {
   const feed = document.getElementById('news-feed');
   if (!feed) return;
@@ -106,6 +138,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     feed.innerHTML = html;
+    showToday();
   } catch (error) {
     showLoadError(feed, 'the news');
   }

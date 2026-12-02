@@ -40,6 +40,9 @@ define('MAX_VIDEO_SIZE', 35 * 1024 * 1024); // 35 MB in bytes
 // Gallery categories: database value => label shown to people.
 // Must match the ENUM of gallery.category in database/binirayan_db.sql.
 // Used by the admin dropdown AND the filter buttons on gallery.php.
+// Event categories: used by the admin dropdown and the filter buttons on the Events page
+const EVENT_CATEGORIES = ['Opening', 'Culture', 'Pageant', 'Sports', 'Community', 'Closing'];
+
 const GALLERY_CATEGORIES = [
     'performances' => 'Performances',
     'heritage'     => 'Heritage',
@@ -176,6 +179,7 @@ function is_admin_code(string $typed): bool
  *   'state' => 'upcoming' | 'ongoing' | 'over'
  *   'start' => first upcoming event, e.g. '2026-12-20 08:00:00' (null when over)
  *   'days'  => calendar days until that event (0 = today)
+ *   'next'  => "Title, Dec 15, 2:00 PM" of the next event
  *
  * Rules:
  *   - no event from today on                              -> 'over'
@@ -189,7 +193,7 @@ function festival_status(PDO $pdo): array
 
     $next = db_query(
         $pdo,
-        'SELECT event_date, event_time FROM events WHERE event_date >= ? ORDER BY event_date ASC, event_time ASC LIMIT 1',
+        'SELECT title, event_date, event_time FROM events WHERE event_date >= ? ORDER BY event_date ASC, event_time IS NULL ASC, event_time ASC LIMIT 1',
         [$today]
     )->fetch();
 
@@ -205,8 +209,9 @@ function festival_status(PDO $pdo): array
 
     return [
         'state' => $ongoing ? 'ongoing' : 'upcoming',
-        'start' => $next['event_date'] . ' ' . $next['event_time'],
+        'start' => $next['event_date'] . ' ' . ($next['event_time'] ?? '00:00:00'),
         'days'  => $days,
+        'next'  => $next['title'] . ', ' . format_date($next['event_date'], 'M j') . ', ' . format_time($next['event_time']),
     ];
 }
 
@@ -616,9 +621,19 @@ function format_date(string $date, string $format = 'M j, Y'): string
 }
 
 /** "17:00:00" -> "5:00 PM" */
-function format_time(string $time): string
+function format_time(?string $time): string
 {
-    return date('g:i A', strtotime($time));
+    // No start time saved yet (NULL) -> "Time TBA"
+    return ($time === null || $time === '') ? 'Time TBA' : date('g:i A', strtotime($time));
+}
+
+/**
+ * Event start as an ISO date-time with the Philippine time zone,
+ * e.g. "2026-12-15T14:00:00+08:00". Null when the time is TBA.
+ */
+function event_start_iso(string $date, ?string $time): ?string
+{
+    return ($time === null || $time === '') ? null : date('Y-m-d\TH:i:sP', strtotime($date . ' ' . $time));
 }
 
 /** Text length that counts "ñ" as 1 character. */

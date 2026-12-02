@@ -3,7 +3,7 @@
    ---------------------------------------------------------
    Asks php/index.php for the home page data, then:
      1. starts the Festival Countdown (startCountdown() in js/script.js)
-        from the first upcoming event in the database
+        from the festival schedule in the database
         and plays the homepage video chosen in the admin (setHeroVideo below)
      2. fills the "News & Updates" preview with the 3 newest posts:
           - the newest post  -> big featured card
@@ -25,8 +25,8 @@ function setHeroVideo(file) {
   video.play().catch(() => {});                  // muted video, so autoplay is allowed
 }
 
-// "Highlights of the Celebration" cards: one card per event from Admin > Events.
-// The last day is labelled "Finale". All text is escaped with escapeHtml().
+// "Highlights of the Celebration" cards: the events marked "Highlight" in Admin > Events
+// (if none are marked, all events are shown). All text is escaped with escapeHtml().
 function showSchedule(schedule) {
   const box = document.getElementById('home-schedule');
   if (!box) return;
@@ -36,9 +36,11 @@ function showSchedule(schedule) {
     return;
   }
 
-  box.innerHTML = schedule.map((event, i) => {
-    const isFinale = schedule.length > 1 && i === schedule.length - 1;
-    const label = (isFinale ? 'Finale' : 'Day ' + Number(event.day)) + ' &middot; ' + escapeHtml(event.month_day);
+  const highlights = schedule.filter(event => event.highlight);
+  const cards = highlights.length ? highlights : schedule;
+
+  box.innerHTML = cards.map(event => {
+    const label = escapeHtml(event.weekday) + ', ' + escapeHtml(event.month_day);
     return `
       <article class="home-schedule-card festive-card bg-sand/50 border border-gold/20 rounded-2xl p-8 shadow-lg">
         <span class="text-xs uppercase tracking-[0.25em] text-deepRed font-bold">${label}</span>
@@ -56,7 +58,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   try {
     const data = await loadData('../php/index.php');
 
-    startCountdown(data.festival);
+    startCountdown(data.schedule);
     setHeroVideo(data.hero_video);
     showSchedule(data.schedule);
 

@@ -30,7 +30,7 @@ $upcomingEvents = db_query(
 $festival  = festival_status($pdo);
 $countdown = '';
 if ($festival['state'] === 'ongoing') {
-    $countdown = 'The festival is happening now!';
+    $countdown = 'The festival is happening now! Next up: ' . $festival['next'];
 } elseif ($festival['state'] === 'upcoming') {
     $countdown = $festival['days'] === 1
         ? 'Binirayan Festival starts tomorrow'
