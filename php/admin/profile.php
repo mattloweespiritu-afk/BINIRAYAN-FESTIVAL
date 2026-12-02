@@ -201,7 +201,7 @@ $showErrors = function (array $list): void {
                             <span class="rounded-full bg-gold text-charcoal px-3 py-1 text-xs font-bold">You</span>
                         <?php else: ?>
                             <form method="post" action="profile.php"
-                                  data-confirm="Remove the admin &quot;<?= e($admin['username']) ?>&quot;? They will no longer be able to sign in.">
+                                  data-confirm-button="Remove" data-confirm="Remove the admin &quot;<?= e($admin['username']) ?>&quot;? They will no longer be able to sign in.">
                                 <?= csrf_field() ?>
                                 <input type="hidden" name="action" value="remove_admin">
                                 <input type="hidden" name="id" value="<?= (int) $admin['id'] ?>">
@@ -277,6 +277,6 @@ $showErrors = function (array $list): void {
 </div>
 
 <!-- Eye button to show / hide each password -->
-<script src="../../js/password-toggle.js?v=38"></script>
+<script src="../../js/password-toggle.js?v=39"></script>
 
 <?php require __DIR__ . '/includes/layout_bottom.php'; ?>

@@ -16,6 +16,22 @@
         </main>
     </div>
 
+    <!-- Centered "Are you sure?" box (used by every form with data-confirm) -->
+    <dialog id="confirm-dialog" class="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+        <div class="patadyong-band" aria-hidden="true"></div>
+        <div class="p-6 md:p-7 text-center">
+            <div class="mx-auto w-14 h-14 rounded-full bg-deepRed/10 text-deepRed flex items-center justify-center" aria-hidden="true">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+            </div>
+            <h2 id="confirm-title" class="font-serif text-2xl text-brown mt-4">Are you sure?</h2>
+            <p id="confirm-text" class="text-charcoal/80 leading-relaxed mt-2"></p>
+            <div class="flex flex-col-reverse sm:flex-row justify-center gap-3 mt-6">
+                <button type="button" id="confirm-cancel" class="px-6 py-3 rounded-xl font-semibold border border-gold/40 text-brown hover:border-gold hover:bg-sand/60 transition">Cancel</button>
+                <button type="button" id="confirm-ok" class="btn-festive bg-deepRed hover:bg-brown text-white px-6 py-3 rounded-xl font-semibold transition">Delete</button>
+            </div>
+        </div>
+    </dialog>
+
     <script>
         // 1. Mobile sidebar toggle
         (function () {
@@ -35,12 +51,43 @@
             document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
         })();
 
-        // 2. Confirmation before deleting. One listener on the whole page, so it
-        //    also works for messages that were added live after the page loaded.
-        document.addEventListener('submit', e => {
-            const form = e.target.closest('form[data-confirm]');
-            if (form && !confirm(form.dataset.confirm)) e.preventDefault();
-        });
+        // 2. Confirmation before deleting, in a box CENTERED on the screen
+        //    (the browser's own confirm() pop-up always sits at the top).
+        //    One listener on the whole page, so it also works for messages
+        //    that were added live after the page loaded.
+        (function () {
+            const dialog  = document.getElementById('confirm-dialog');
+            const text    = document.getElementById('confirm-text');
+            const okBtn   = document.getElementById('confirm-ok');
+            let pending   = null;                        // the form waiting for an answer
+
+            document.addEventListener('submit', e => {
+                const form = e.target.closest('form[data-confirm]');
+                if (!form) return;
+                if (form.dataset.confirmed === '1') {    // already said "Yes": let it submit
+                    delete form.dataset.confirmed;
+                    return;
+                }
+                e.preventDefault();
+                pending = form;
+                text.textContent = form.dataset.confirm; // textContent: the text is never run as HTML
+                okBtn.textContent = form.dataset.confirmButton || 'Delete';
+                dialog.showModal();                      // centered, page behind is blocked
+                okBtn.focus();
+            });
+
+            okBtn.addEventListener('click', () => {
+                dialog.close();
+                if (pending) {
+                    pending.dataset.confirmed = '1';
+                    pending.requestSubmit();             // submit again, this time for real
+                    pending = null;
+                }
+            });
+            document.getElementById('confirm-cancel').addEventListener('click', () => dialog.close());
+            dialog.addEventListener('close', () => { pending = null; });     // Esc also cancels
+            dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); }); // click outside
+        })();
 
         // 2b. REPLY: when "Send reply" is clicked, open Gmail with the reply ready
         //     (XAMPP can't send email). The form then saves the reply in the database.
@@ -147,6 +194,6 @@
     </script>
 
     <!-- 3. Confetti when a success message is shown -->
-    <script src="../../js/festive.js?v=38"></script>
+    <script src="../../js/festive.js?v=39"></script>
 </body>
 </html>
