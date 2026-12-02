@@ -115,6 +115,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         const color = dayColors[(first.day - 1) % dayColors.length];
         const dayDone = dayGroup.events.every(event => event.done);
         const hasNext = dayGroup.events.includes(featured);
+        const dayHighlight = dayGroup.events.some(event => event.highlight);
+        const isToday = dayGroup.date === today;
 
         const items = dayGroup.events.map((event, i) => {
           // Status tag: "Up next" (gold), "Done" (grey) or nothing
@@ -124,10 +126,13 @@ document.addEventListener('DOMContentLoaded', async () => {
           } else if (event.done) {
             tag = '<span class="inline-flex items-center gap-1 rounded-full bg-charcoal/10 text-charcoal/80 px-3 py-1 text-xs font-bold uppercase tracking-[0.14em]"><span aria-hidden="true">&#10003;</span> Done</span>';
           }
+          // Festive tags: main event star + category colour (css/events.css)
+          const star = event.highlight ? '<span class="event-tag event-tag--star"><span aria-hidden="true">&#9733;</span> Highlight</span>' : '';
+          const cat = event.category ? `<span class="event-tag event-cat" data-category="${escapeHtml(event.category)}">${escapeHtml(event.category)}</span>` : '';
           return `
-            <div class="event-item ${event.done ? 'is-past' : ''} ${i > 0 ? 'border-t border-gold/20 pt-6 mt-6' : ''}">
+            <div class="event-item ${event.done ? 'is-past' : ''} ${event === featured ? 'is-next' : ''} ${i > 0 ? 'has-divider' : ''}">
               <div class="flex flex-wrap items-center gap-3 text-sm text-charcoal/75">
-                ${tag}
+                ${tag}${star}${cat}
                 <span>${escapeHtml(event.time)}</span>
                 <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
                 <span>${escapeHtml(event.venue)}</span>
@@ -138,13 +143,16 @@ document.addEventListener('DOMContentLoaded', async () => {
         }).join('');
 
         return `
-          <article class="event-card ${hasNext ? 'is-next' : ''} ${dayDone ? 'is-past' : ''} bg-white rounded-[1.5rem] shadow-lg border border-gold/15 overflow-hidden">
+          <article class="event-card ${hasNext ? 'is-next' : ''} ${dayDone ? 'is-past' : ''} ${dayHighlight ? 'is-highlight' : ''} ${isToday ? 'is-today' : ''} bg-white rounded-[1.5rem] shadow-lg border border-gold/15 overflow-hidden">
+            <div class="patadyong-band event-card-band" aria-hidden="true"></div>
             <div class="grid lg:grid-cols-[210px_1fr]">
-              <div class="${dayDone ? 'bg-charcoal/70' : color} text-white px-6 py-7 md:px-7 md:py-8">
+              <div class="event-day-block ${dayDone ? 'bg-charcoal/70' : color} text-white px-6 py-7 md:px-7 md:py-8">
                 <p class="text-[11px] uppercase tracking-[0.18em] font-semibold">${escapeHtml(first.month_day)}</p>
                 <h3 class="font-serif text-3xl mt-3">Day ${Number(first.day)}</h3>
                 <p class="text-white/90 text-sm mt-3">${escapeHtml(first.weekdayLong)}</p>
                 ${dayGroup.events.length > 1 ? `<p class="text-white/90 text-xs mt-4">${dayGroup.events.length} events</p>` : ''}
+                ${isToday ? '<p class="mt-4"><span class="event-tag bg-gold text-charcoal">Today</span></p>' : ''}
+                ${dayHighlight ? '<p class="mt-3"><span class="event-tag bg-white text-deepRed"><span aria-hidden="true">&#9733;</span> Highlight day</span></p>' : ''}
               </div>
               <div class="p-6 md:p-8">${items}</div>
             </div>

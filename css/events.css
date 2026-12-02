@@ -30,3 +30,98 @@
 .event-item.is-past h4 {
     color: rgba(107, 79, 58, 0.85);
 }
+
+/* =========================================================
+   FESTIVE TOUCHES on the day cards
+========================================================= */
+
+/* Woven patadyong band across the top of every day card */
+.event-card-band {
+    height: 8px;
+}
+
+/* Soft woven check inside the coloured day block */
+.event-day-block {
+    background-image:
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.07) 0 6px, transparent 6px 26px),
+        repeating-linear-gradient(0deg, rgba(212, 160, 23, 0.10) 0 6px, transparent 6px 26px);
+}
+
+/* Main festival days: deep red to orange block, gold border */
+.event-card.is-highlight:not(.is-past) {
+    border: 2px solid #D4A017;
+}
+
+.event-card.is-highlight:not(.is-past) .event-day-block {
+    background-color: #8C2F1B;
+    background-image:
+        repeating-linear-gradient(90deg, rgba(212, 160, 23, 0.18) 0 6px, transparent 6px 26px),
+        linear-gradient(160deg, #8C2F1B 0%, #A8431F 55%, #C25A1C 100%);
+}
+
+/* Today: gold glow around the card */
+.event-card.is-today {
+    box-shadow: 0 0 0 3px #D4A017, 0 18px 40px rgba(212, 160, 23, 0.35);
+}
+
+/* Woven diamond divider between events of the same day */
+.event-item.has-divider {
+    position: relative;
+    margin-top: 1.75rem;
+    padding-top: 1.75rem;
+}
+
+.event-item.has-divider::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 14px;
+    transform: translateY(-50%);
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M7 0L14 7L7 14L0 7Z' fill='%23D4A017'/%3E%3Cpath d='M7 3.5L10.5 7L7 10.5L3.5 7Z' fill='%238C2F1B'/%3E%3C/svg%3E") center / 14px 14px no-repeat,
+        linear-gradient(90deg, transparent, rgba(212, 160, 23, 0.55) 20%, rgba(212, 160, 23, 0.55) 80%, transparent) center / 100% 1px no-repeat;
+}
+
+/* Up next: warm gold wash behind that event */
+.event-item.is-next {
+    margin-left: -1rem;
+    margin-right: -1rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    padding-bottom: 1rem;
+    border-radius: 1rem;
+    background: linear-gradient(90deg, rgba(212, 160, 23, 0.18), rgba(242, 227, 198, 0.2) 70%, transparent);
+}
+
+/* Small festive tags: Highlight star + category colour */
+.event-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    border-radius: 999px;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.event-tag--star {
+    background: #8C2F1B;
+    color: #ffffff;
+}
+
+.event-cat                            { background: #D4A017; color: #1F2937; }
+.event-cat[data-category="Culture"]   { background: #D96C1F; color: #ffffff; }
+.event-cat[data-category="Pageant"]   { background: #8C2F1B; color: #ffffff; }
+.event-cat[data-category="Sports"]    { background: #1E5A7A; color: #ffffff; }
+.event-cat[data-category="Community"] { background: #6B4F3A; color: #ffffff; }
+.event-cat[data-category="Closing"]   { background: #A8431F; color: #ffffff; }
+
+/* Finished events: tags fade a little */
+.event-item.is-past .event-tag--star,
+.event-item.is-past .event-cat {
+    opacity: 0.6;
+}
