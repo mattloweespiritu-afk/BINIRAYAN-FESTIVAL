@@ -121,7 +121,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 data-image="${escapeHtml(src)}"
                 data-title="${escapeHtml(photo.title)}"
                 data-caption="${escapeHtml(photo.caption)}">
-          <img src="${escapeHtml(src)}" alt="${escapeHtml(photo.title)}" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+          <img loading="lazy" decoding="async" src="${escapeHtml(src)}" alt="${escapeHtml(photo.title)}" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
           <!-- Dark fade behind the text so white titles stay readable on bright photos -->
           <div class="gallery-shade absolute inset-0"></div>
           <div class="gallery-caption absolute bottom-0 left-0 right-0 p-4 md:p-5">

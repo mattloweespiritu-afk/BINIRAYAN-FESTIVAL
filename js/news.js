@@ -14,7 +14,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   // so every card has the same shape (logo on the woven deep-red pattern, css/news.css)
   const newsBanner = `
     <div class="news-banner h-44 flex items-center justify-center" aria-hidden="true">
-      <img src="../images/logo/ChatGPT Image Apr 2, 2026, 10_10_58 PM.webp" alt="" class="w-16 h-16 rounded-full border-2 border-white shadow-lg object-cover">
+      <img loading="lazy" decoding="async" src="../images/logo/ChatGPT Image Apr 2, 2026, 10_10_58 PM.webp" alt="" class="w-16 h-16 rounded-full border-2 border-white shadow-lg object-cover">
     </div>`;
 
   // Rotating pill colours for the update board
@@ -54,7 +54,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           <div class="bg-white rounded-[1.75rem] overflow-hidden shadow-2xl border border-gold/15">
             <div class="grid lg:grid-cols-[1fr_1fr] items-stretch">
               <div class="min-h-[300px] md:min-h-[420px]">
-                <img src="${escapeHtml(featuredImage)}" alt="${escapeHtml(featured.title)}" class="w-full h-full object-cover">
+                <img loading="lazy" decoding="async" src="${escapeHtml(featuredImage)}" alt="${escapeHtml(featured.title)}" class="w-full h-full object-cover">
               </div>
               <div class="p-7 md:p-9 lg:p-10 flex flex-col justify-center">
                 <span class="inline-flex w-fit rounded-full bg-deepRed/10 text-deepRed px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em]">Featured Update</span>
@@ -82,7 +82,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       const cards = boardPosts.map((post, i) => `
         <article class="news-board-card festival-card bg-white rounded-2xl shadow-lg border border-gold/15 overflow-hidden flex flex-col">
           ${post.image
-            ? `<img src="${escapeHtml('../' + post.image)}" alt="${escapeHtml(post.title)}" class="w-full h-44 object-cover">`
+            ? `<img loading="lazy" decoding="async" src="${escapeHtml('../' + post.image)}" alt="${escapeHtml(post.title)}" class="w-full h-44 object-cover">`
             : newsBanner}
           <div class="p-6">
             <span class="inline-flex rounded-full ${pillStyles[i % pillStyles.length]} px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em]">${escapeHtml(post.date)}</span>

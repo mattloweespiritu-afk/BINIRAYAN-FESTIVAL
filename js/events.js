@@ -26,7 +26,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             <div class="bg-white rounded-[1.75rem] overflow-hidden shadow-2xl border border-gold/15">
               <div class="grid lg:grid-cols-[1fr_1fr] items-stretch">
                 <div class="min-h-[300px] md:min-h-[420px]">
-                  <img src="../images/photos/ati.webp" alt="Binirayan festival performance" class="w-full h-full object-cover">
+                  <img loading="lazy" decoding="async" src="../images/photos/ati.webp" alt="Binirayan festival performance" class="w-full h-full object-cover">
                 </div>
                 <div class="p-7 md:p-9 lg:p-10 flex flex-col justify-center">
                   <span class="inline-flex w-fit rounded-full bg-deepRed/10 text-deepRed px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em]">Next Event</span>

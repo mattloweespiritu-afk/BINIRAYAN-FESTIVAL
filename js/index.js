@@ -86,7 +86,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     box.innerHTML = `
       <div class="grid ${others.length ? 'lg:grid-cols-[minmax(0,1.9fr)_minmax(320px,0.8fr)]' : ''} gap-6 xl:gap-8 items-start">
         <article class="bg-white/5 border border-white/10 rounded-2xl overflow-hidden shadow-2xl">
-          <img src="${escapeHtml(image)}" alt="${escapeHtml(featured.title)}" class="w-full h-72 md:h-[380px] lg:h-[420px] object-cover">
+          <img loading="lazy" decoding="async" src="${escapeHtml(image)}" alt="${escapeHtml(featured.title)}" class="w-full h-72 md:h-[380px] lg:h-[420px] object-cover">
           <div class="p-6 md:p-8">
             <span class="text-gold uppercase tracking-[0.22em] text-[11px] md:text-xs font-bold block mb-4">
               Featured Story &bull; ${escapeHtml(featured.date)}
