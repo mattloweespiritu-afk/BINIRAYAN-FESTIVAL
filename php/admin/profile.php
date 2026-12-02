@@ -6,6 +6,8 @@
  *            and the list of every admin account (who has access)
  *  - UPDATE: change your username   (needs your current password)
  *  - UPDATE: change your password   (needs your current password)
+ *  - DELETE: remove ANOTHER admin account (you can't remove yourself,
+ *            so there is always at least one admin left)
  *
  * SECURITY:
  *  - CSRF token on both forms.
@@ -35,6 +37,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     verify_csrf('profile.php');
 
     $action  = $_POST['action'] ?? '';
+
+    // ---------------------- REMOVE ANOTHER ADMIN ----------------------
+    // The removed admin is signed out on their next click (includes/auth.php
+    // can't find their account any more).
+    if ($action === 'remove_admin') {
+        $removeId = (int) ($_POST['id'] ?? 0);
+        if ($removeId === $adminId) {
+            set_flash('error', "You can't remove your own account.");
+        } else {
+            $target = db_query($pdo, 'SELECT username FROM admins WHERE id = ?', [$removeId])->fetch();
+            if ($target) {
+                db_query($pdo, 'DELETE FROM admins WHERE id = ?', [$removeId]);
+                set_flash('success', 'Admin "' . $target['username'] . '" was removed and can no longer sign in.');
+            } else {
+                set_flash('error', 'That admin account no longer exists.');
+            }
+        }
+        redirect('profile.php');
+    }
+
     $form    = $action === 'change_username' ? 'username' : 'password';
     $current = $_POST['current_password'] ?? '';
 
@@ -109,7 +131,7 @@ $allAdmins = db_query($pdo, 'SELECT id, username, created_at FROM admins ORDER B
 $signedInAt = isset($_SESSION['login_time']) ? date('F j, Y \a\t g:i A', $_SESSION['login_time']) : null;
 
 $pageTitle = 'My profile';
-$pageIntro = 'Your admin account: change your username or password, and see who else can sign in.';
+$pageIntro = 'Your admin account: change your username or password, and manage who else can sign in.';
 $activeNav = 'profile';
 require __DIR__ . '/includes/layout_top.php';
 
@@ -177,6 +199,15 @@ $showErrors = function (array $list): void {
                         </span>
                         <?php if ($isMe): ?>
                             <span class="rounded-full bg-gold text-charcoal px-3 py-1 text-xs font-bold">You</span>
+                        <?php else: ?>
+                            <form method="post" action="profile.php"
+                                  data-confirm="Remove the admin &quot;<?= e($admin['username']) ?>&quot;? They will no longer be able to sign in.">
+                                <?= csrf_field() ?>
+                                <input type="hidden" name="action" value="remove_admin">
+                                <input type="hidden" name="id" value="<?= (int) $admin['id'] ?>">
+                                <button type="submit" class="rounded-full border border-deepRed/30 text-deepRed hover:bg-deepRed hover:text-white px-3 py-1 text-xs font-bold transition"
+                                        aria-label="Remove admin <?= e($admin['username']) ?>">Remove</button>
+                            </form>
                         <?php endif; ?>
                     </li>
                 <?php endforeach; ?>

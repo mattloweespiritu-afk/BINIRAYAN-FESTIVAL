@@ -65,15 +65,18 @@ binirayan/
 
 1. Install **XAMPP**, then open the **XAMPP Control Panel** and click **Start** for **Apache** and **MySQL**.
 2. Put the whole `binirayan` folder inside `C:\xampp\htdocs\`.
-3. Open http://localhost/phpmyadmin → **Import** → choose **`database/binirayan_db_full.sql`** → **Go**.
-   This brings everything: the admin account, news, events, gallery and messages.
+3. Open http://localhost/phpmyadmin → **Import** → choose **`database/binirayan_db.sql`** → **Go**.
+   Then import **`database/update_2026.sql`** the same way. It adds the official 2026 calendar (41 events) and the 2026 news.
+   Make the first admin with **Create an admin account** on the portal (needs the admin code).
+   *(On the developer's computer, `binirayan_db_full.sql` is a full backup with real data. It is not uploaded to GitHub on purpose.)*
 4. Open the website: http://localhost/binirayan/
 5. Open the admin portal: http://localhost/binirayan/php/admin/ (or click **Admin Portal** in the footer).
 
 If a page shows **ERR_CONNECTION_REFUSED**, Apache is not running. Start it again in the XAMPP Control Panel.
 
 **Database files:**
-- `binirayan_db_full.sql`: full backup with all data and the admin account (use this to move the site).
+- `binirayan_db_full.sql` (local only, not on GitHub): full backup with all data and the admin account.
+- `update_2026.sql`: the official Binirayan Festival 2026 calendar (Dec 1–23), the event categories and highlight days, and 4 news posts. Saves a copy of the old events first.
 - `binirayan_db.sql`: clean start with sample data only, and no admin account. Make the first admin with **Create an admin account** on the portal.
 - `add_login_attempts.sql`: adds only the login-lockout table to an existing database, without deleting anything.
 - `add_message_replies.sql`: adds the reply columns to the messages table of an existing database, without deleting anything.
@@ -87,6 +90,8 @@ Database settings (host, name, user, password) are at the top of `includes/db.ph
 - Manage **news** (with optional image), **events**, **gallery** photos (upload, caption, category) and **videos** (MP4 or WebM up to 35 MB, title, caption; the newest is shown big), using the Photos / Videos tabs on the admin Gallery page and **messages** (read, mark as read, delete). New messages appear **live**: every 5 seconds the admin pages ask `php/admin/messages_live.php` for new messages, then update the unread badge, show a small pop-up and add the message to the Messages list without reloading. **Reply** from inside a message: the reply is saved (with a *Replied* tag, who and when) and Gmail opens with the visitor's address, subject, your reply and their message filled in. Press Send in Gmail. If a Gmail App Password is set in `includes/config.local.php`, the website sends the reply itself with PHPMailer, and visitors see **Binirayan Festival** as the sender.
 - **Sign up:** **"No account yet? Create an admin account"** on the portal (`php/admin/create_admin.php`). Enter a username, password (twice) and the **admin code**. The password is saved as a hash, then you are sent to the login page.
 - **My profile:** click your name at the bottom of the sidebar (`php/admin/profile.php`). See your account (member since, signed-in time) and every admin account, and change your **username** or **password**. Both need your current password; wrong tries count toward the login lockout. After a password change, your other signed-in devices are signed out.
+- **Remove an admin:** on My profile, every other admin has a **Remove** button (asks first). You can't remove yourself, so there is always one admin left. A removed admin is signed out on their next click.
+- **Events:** start time is optional ("Time TBA"), each event has a **category** (Opening, Culture, Pageant, Sports, Community, Closing) and can be marked as a **highlight** (★, shown on the homepage). The *Up next*, *Done* and *Today* labels and the homepage countdown are **not stored**: JavaScript works them out from each event's date and time in Philippine time (Asia/Manila), so they change by themselves every day.
 - **Forgot password:** the **"Forgot password?"** link under the password field (`php/admin/forgot_password.php`). Enter your username, the **admin code** and a new password. XAMPP can't send e-mails, so the admin code takes the place of a reset e-mail.
 - **Admin code:** `BINIRAYAN-2026`, set as `ADMIN_CODE` at the top of `includes/functions.php`. Only festival staff should know it. It stops a random visitor from making themselves an admin or changing someone's password.
 
@@ -153,7 +158,19 @@ Codex was used to polish the HTML, CSS, and JavaScript code, improving code stru
 
 Claude Code was used to add the PHP and MySQL back end: the database tables, the CRUD pages in the admin portal, the login security (hashed passwords, CSRF tokens, lockout and session timeout), and automated tests that checked every page, form and upload.
 
+## Data Sources
+
+- **Events and 2026 news:** Binirayan Festival 2026 Official Calendar of Activities, Province of Antique (December 1–23, 2026). Schedules may change; the site says so under the schedule.
+- **History and festival background:** Province of Antique public information about Binirayan and the Malandog landing.
+
+## Online Hosting
+
+- **InfinityFree** (free PHP + MySQL host) runs the full website and the admin portal online, so it works from any phone or laptop without XAMPP. The database password is kept in `includes/config.local.php` on the host only (that file is in `.gitignore` and never goes to GitHub).
+- **Vercel** builds from GitHub. It can't run PHP, so it shows saved copies of the data (`data/*.json`) and sends the Admin link to InfinityFree. It also serves the big homepage video, which is too large for InfinityFree's 10 MB file limit.
+
 ## Photo Credits
+
+Festival photos without a listed source were shared publicly by the Province of Antique and festival participants. They are used here only for a non-commercial school project, and all rights stay with their owners. A short credits note is also shown on the Gallery page.
 
 - `images/photos/Binirayan_Festival_of_Antique.webp`: "Binirayan Festival of Antique" by Ranieljosecastaneda, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Binirayan_Festival_of_Antique.jpg). Converted to WebP.
 - `images/photos/binirayan_sports_complex_grandstand.webp`: "Binirayan Sports Complex Grandstand", Provincial Government (Philippine government work, public domain), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Binirayan_Sports_Complex_Grandstand.jpg). Converted to WebP.
